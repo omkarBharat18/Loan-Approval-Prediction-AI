@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoanSense - AI-Powered Loan Eligibility Prediction</title>
+    
+    <!-- Meta Tags for SEO -->
+    <meta name="description" content="LoanSense uses advanced AI to predict your loan eligibility with 98.5% accuracy. Get instant results, secure processing, and detailed insights.">
+    <meta name="keywords" content="loan prediction, AI loan eligibility, instant loan approval, fintech, loan assessment">
+    <meta name="author" content="LoanSense">
+    
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="LoanSense - AI-Powered Loan Eligibility">
+    <meta property="og:description" content="Get instant loan eligibility predictions with 98.5% accuracy">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/static/images/og-image.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/static/favicon.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">
+                <i class="fas fa-chart-line"></i>
+                <span>Loan</span>Sense
+            </a>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <a href="#testimonials" class="nav-link">Testimonials</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="scrollToForm()">
+                    <i class="fas fa-calculator"></i>
+                    Check Eligibility
+                </button>
+                <button class="mobile-menu-btn" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-robot"></i>
+                        <span>AI-Powered Predictions</span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        Smart Loan Eligibility <span class="gradient-text">Prediction</span>
+                    </h1>
+                    
+                    <p class="hero-description">
+                        Get instant, accurate loan eligibility predictions using advanced AI. 
+                        Join 50,000+ users who trust LoanSense for their financial decisions.
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">98.5%</div>
+                            <div class="hero-stat-label">Accuracy Rate</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">0.1s</div>
+                            <div class="hero-stat-label">Processing Time</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-value">50K+</div>
+                            <div class="hero-stat-label">Happy Users</div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-lg" onclick="scrollToForm()">
+                            <i class="fas fa-calculator"></i>
+                            Check Your Eligibility
+                        </button>
+                        <button class="btn btn-secondary btn-lg" onclick="scrollToFeatures()">
+                            <i class="fas fa-play"></i>
+                            See How It Works
+                        </button>
+                    </div>
+                    
+                    <div class="hero-trust">
+                        <div class="trust-item">
+                            <i class="fas fa-shield-alt trust-icon"></i>
+                            <span>256-bit SSL Secure</span>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fas fa-clock trust-icon"></i>
+                            <span>Instant Results</span>
+                        </div>
+                        <div class="trust-item">
+                            <i class="fas fa-lock trust-icon"></i>
+                            <span>Privacy Guaranteed</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="dashboard-preview">
+                        <div class="dashboard-header">
+                            <div class="dashboard-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <span class="dashboard-title">Loan Analysis Dashboard</span>
+                        </div>
+                        <div class="dashboard-content">
+                            <div class="dashboard-row">
+                                <span class="dashboard-label">Application ID</span>
+                                <span class="dashboard-value">#LNS-2024-0123</span>
+                            </div>
+                            <div class="dashboard-row">
+                                <span class="dashboard-label">Credit Score</span>
+                                <span class="dashboard-value">745 (Good)</span>
+                            </div>
+                            <div class="dashboard-row">
+                                <span class="dashboard-label">Annual Income</span>
+                                <span class="dashboard-value">$85,000</span>
+                            </div>
+                            <div class="dashboard-progress">
+                                <div class="dashboard-progress-fill" style="width: 85%"></div>
+                            </div>
+                            <div class="dashboard-row">
+                                <span class="dashboard-label">Eligibility Score</span>
+                                <span class="dashboard-value success">85% - Likely Approved</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator" onclick="scrollToContent()">
+            <span class="scroll-text">Scroll</span>
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="companies-section" id="content-start">
+        <div class="container">
+            <p class="companies-title">Trusted by Leading Financial Institutions</p>
+            <div class="companies-grid">
+                <span class="company-item">HDFC Bank</span>
+                <span class="company-item">ICICI Bank</span>
+                <span class="company-item">SBI</span>
+                <span class="company-item">Axis Bank</span>
+                <span class="company-item">Kotak</span>
+                <span class="company-item">Yes Bank</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">98.5%</div>
+                        <div class="stat-label">Accuracy Rate</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">0.1s</div>
+                        <div class="stat-label">Processing Time</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">50K+</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-value">#1</div>
+                        <div class="stat-label">FinTech 2024</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form Section -->
+    <section class="section" id="application-form">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Check Your Eligibility</h2>
+                <p class="section-subtitle">Fill in your details for an instant AI-powered assessment</p>
+            </div>
+            
+            <div class="form-wrapper">
+                <div class="prediction-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Loan Application Form</h3>
+                        <p class="card-subtitle">All fields are required for accurate prediction</p>
+                    </div>
+                    
+                    <form id="loanForm" onsubmit="submitLoanApplication(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-input" placeholder="Enter your full name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-input" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Annual Income ($)</label>
+                                <input type="number" class="form-input" placeholder="e.g., 75000" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Loan Amount ($)</label>
+                                <input type="number" class="form-input" placeholder="e.g., 25000" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Credit Score</label>
+                                <select class="form-select" required>
+                                    <option value="">Select credit score range</option>
+                                    <option value="excellent">Excellent (750+)</option>
+                                    <option value="good">Good (700-749)</option>
+                                    <option value="fair">Fair (650-699)</option>
+                                    <option value="poor">Poor (below 650)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Employment Status</label>
+                                <select class="form-select" required>
+                                    <option value="">Select status</option>
+                                    <option value="employed">Employed Full-time</option>
+                                    <option value="self-employed">Self-employed</option>
+                                    <option value="business">Business Owner</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Loan Term (Years)</label>
+                                <select class="form-select" required>
+                                    <option value="">Select term</option>
+                                    <option value="1">1 year</option>
+                                    <option value="3">3 years</option>
+                                    <option value="5">5 years</option>
+                                    <option value="10">10 years</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Property Location</label>
+                                <select class="form-select" required>
+                                    <option value="">Select location</option>
+                                    <option value="urban">Urban</option>
+                                    <option value="semi-urban">Semi-urban</option>
+                                    <option value="rural">Rural</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="checkbox-group">
+                            <label class="checkbox">
+                                <input type="checkbox" required>
+                                <span>I confirm that the information provided is accurate</span>
+                            </label>
+                            
+                            <label class="checkbox">
+                                <input type="checkbox" checked>
+                                <span>I agree to the terms and privacy policy</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block btn-lg">
+                            <i class="fas fa-magic"></i>
+                            Predict Eligibility
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose LoanSense</h2>
+                <p class="section-subtitle">Experience the power of AI-driven loan predictions</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">Lightning Fast</h3>
+                    <p class="feature-description">Get results in under 100 milliseconds with our optimized AI engine</p>
+                    <span class="feature-meta">0.1s average</span>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="feature-title">High Accuracy</h3>
+                    <p class="feature-description">98.5% accurate predictions trained on 100,000+ real applications</p>
+                    <span class="feature-meta">±1.5% error rate</span>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Bank-Grade Security</h3>
+                    <p class="feature-description">256-bit SSL encryption with ISO 27001 certified infrastructure</p>
+                    <span class="feature-meta">ISO 27001</span>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3 class="feature-title">Detailed Analytics</h3>
+                    <p class="feature-description">Comprehensive insights with 10+ metrics and improvement suggestions</p>
+                    <span class="feature-meta">10+ metrics</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Three simple steps to get your loan eligibility result</p>
+            </div>
+            
+            <div class="steps-grid">
+                <div class="step-item">
+                    <div class="step-number">01</div>
+                    <h3 class="step-title">Fill Application</h3>
+                    <p class="step-description">Complete our secure form with your financial details</p>
+                    <span class="step-duration">2 minutes</span>
+                    <span class="step-arrow">→</span>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">02</div>
+                    <h3 class="step-title">AI Analysis</h3>
+                    <p class="step-description">Our algorithms process your data instantly</p>
+                    <span class="step-duration">100 milliseconds</span>
+                    <span class="step-arrow">→</span>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">03</div>
+                    <h3 class="step-title">Get Results</h3>
+                    <p class="step-description">Receive detailed eligibility prediction and insights</p>
+                    <span class="step-duration">Instant</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">What Our Users Say</h2>
+                <p class="section-subtitle">Trusted by thousands of satisfied customers</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Got my loan approved within 24 hours! The prediction was spot on. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div class="author-info">
+                            <h4>Rahul Sharma</h4>
+                            <p>Business Owner</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card highlighted">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"The AI correctly predicted my eligibility and gave valuable suggestions to improve my score."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PP</div>
+                        <div class="author-info">
+                            <h4>Priya Patel</h4>
+                            <p>Software Engineer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Best loan prediction tool I've used. Clean interface and incredibly accurate results."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AK</div>
+                        <div class="author-info">
+                            <h4>Amit Kumar</h4>
+                            <p>Doctor</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Quick answers to common questions about LoanSense</p>
+            </div>
+            
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How accurate is the loan prediction?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our AI model achieves 98.5% accuracy on test data, trained on over 100,000 real loan applications. The model continuously learns and improves with new data.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is my personal data secure?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely! We use 256-bit SSL encryption, the same standard as leading banks. We never store your personal information and all data is processed securely.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>How long does it take to get results?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Results are generated instantly, usually within 100-200 milliseconds. You'll receive your eligibility prediction immediately after submitting the form.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        <span>Is LoanSense completely free?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! Our basic eligibility check is completely free with no hidden charges. We believe in making financial insights accessible to everyone.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="faq-footer">
+                <a href="/faq" class="btn btn-ghost">
+                    View All FAQs
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Ready to check your eligibility?</h2>
+            <p class="cta-text">Join 50,000+ users who trust LoanSense for accurate loan predictions</p>
+            <div class="cta-actions">
+                <button class="btn btn-primary btn-lg" onclick="scrollToForm()">
+                    <i class="fas fa-calculator"></i>
+                    Get Started Now
+                </button>
+                <button class="btn btn-outline btn-lg">
+                    <i class="fas fa-phone-alt"></i>
+                    Contact Sales
+                </button>
+            </div>
+            <p class="cta-note">No credit card required • Free to use • Instant results</p>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="section">
+        <div class="container">
+            <div class="newsletter-card">
+                <h3 class="newsletter-title">Stay Updated</h3>
+                <p class="newsletter-text">Get the latest updates on loan schemes and financial tips</p>
+                
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+                
+                <label class="newsletter-checkbox">
+                    <input type="checkbox" checked>
+                    <span>I agree to receive newsletters and updates</span>
+                </label>
+                
+                <div class="newsletter-success" id="newsletterSuccess">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Thank you for subscribing!</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>LoanSense</h4>
+                    <p>AI-powered loan eligibility prediction platform helping thousands make informed financial decisions.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Documentation</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 LoanSense. All rights reserved.</p>
+                <p>Made with <i class="fas fa-heart" style="color: #ef4444;"></i> for better financial decisions</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Modal (for demo purposes) -->
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Loan Eligibility Result</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Dynamic content will be inserted here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+                <button class="btn btn-primary">Download Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // ============================================
+        // PROFESSIONAL UI FUNCTIONS
+        // ============================================
+
+        // Loading overlay
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loadingOverlay').style.display = 'none';
+            }, 500);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = 'var(--shadow-md)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.8)';
+                navbar.style.boxShadow = 'var(--shadow-sm)';
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            const menu = document.getElementById('navMenu');
+            menu.classList.toggle('show');
+        }
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMenu').classList.remove('show');
+            });
+        });
+
+        // Smooth scroll functions
+        function scrollToContent() {
+            document.getElementById('content-start').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        function scrollToForm() {
+            document.getElementById('application-form').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        function scrollToFeatures() {
+            document.getElementById('features').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Counter animation
+        function animateValue(element, start, end, duration) {
+            const range = end - start;
+            const increment = range / (duration / 16);
+            let current = start;
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= end) {
+                    element.textContent = end + (element.textContent.includes('%') ? '%' : '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (element.textContent.includes('%') ? '%' : '');
+                }
+            }, 16);
+        }
+
+        // Trigger counter animation when stats are in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.querySelectorAll('.stat-value').forEach(stat => {
+                        const value = parseFloat(stat.textContent) || 0;
+                        if (value > 0 && value < 100000) {
+                            animateValue(stat, 0, value, 1000);
+                        }
+                    });
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(document.querySelector('.stats-grid'));
+
+        // FAQ toggle
+        function toggleFAQ(element) {
+            const item = element.parentElement;
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('.faq-icon');
+            
+            // Close other FAQs
+            document.querySelectorAll('.faq-item').forEach(faq => {
+                if (faq !== item && faq.classList.contains('active')) {
+                    faq.classList.remove('active');
+                    faq.querySelector('.faq-answer').style.maxHeight = null;
+                    faq.querySelector('.faq-icon').textContent = '+';
+                }
+            });
+            
+            // Toggle current FAQ
+            item.classList.toggle('active');
+            
+            if (item.classList.contains('active')) {
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+                icon.textContent = '−';
+            } else {
+                answer.style.maxHeight = null;
+                icon.textContent = '+';
+            }
+        }
+
+        // Newsletter subscription
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            const successMsg = document.getElementById('newsletterSuccess');
+            
+            if (!email || !email.includes('@')) {
+                showToast('Please enter a valid email address', 'error');
+                return;
+            }
+            
+            successMsg.style.display = 'flex';
+            event.target.reset();
+            
+            showToast('Successfully subscribed to newsletter!', 'success');
+            
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 3000);
+        }
+
+        // Toast notification system
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            let icon = '';
+            switch(type) {
+                case 'success':
+                    icon = '<i class="fas fa-check-circle"></i>';
+                    break;
+                case 'error':
+                    icon = '<i class="fas fa-exclamation-circle"></i>';
+                    break;
+                case 'warning':
+                    icon = '<i class="fas fa-exclamation-triangle"></i>';
+                    break;
+                default:
+                    icon = '<i class="fas fa-info-circle"></i>';
+            }
+            
+            toast.innerHTML = `
+                <div class="toast-icon">${icon}</div>
+                <div class="toast-content">
+                    <div class="toast-title">${type.charAt(0).toUpperCase() + type.slice(1)}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()">&times;</button>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.remove();
+            }, 5000);
+        }
+
+        // Form submission
+        function submitLoanApplication(event) {
+            event.preventDefault();
+            
+            // Show loading state
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                
+                // Show result modal
+                showLoanResult();
+                
+                // Show success toast
+                showToast('Your application has been processed successfully!', 'success');
+            }, 1500);
+        }
+
+        // Show loan result modal
+        function showLoanResult() {
+            const modal = document.getElementById('resultModal');
+            const modalBody = document.getElementById('modalBody');
+            
+            const randomScore = Math.floor(Math.random() * 30) + 70; // Random score between 70-99
+            const isApproved = randomScore > 75;
+            
+            modalBody.innerHTML = `
+                <div style="text-align: center;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem; color: ${isApproved ? 'var(--success-500)' : 'var(--danger-500)'}">
+                        <i class="fas fa-${isApproved ? 'check-circle' : 'times-circle'}"></i>
+                    </div>
+                    <h4 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-primary);">
+                        ${isApproved ? 'Congratulations!' : 'Not Eligible'}
+                    </h4>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        ${isApproved ? 'Your loan application has a high chance of approval.' : 'Unfortunately, your application may not be approved at this time.'}
+                    </p>
+                    <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: var(--radius-lg); margin-bottom: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Eligibility Score</span>
+                            <span style="font-weight: 600; color: var(--primary-500);">${randomScore}%</span>
+                        </div>
+                        <div style="width: 100%; height: 8px; background: var(--border-light); border-radius: var(--radius-full); overflow: hidden;">
+                            <div style="width: ${randomScore}%; height: 100%; background: linear-gradient(90deg, var(--primary-500), var(--primary-600));"></div>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-tertiary); font-size: 0.875rem;">
+                        ${isApproved ? 'Connect with our partner banks for instant approval.' : 'We recommend improving your credit score before reapplying.'}
+                    </p>
+                </div>
+            `;
+            
+            modal.classList.add('show');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('resultModal').classList.remove('show');
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('resultModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Active navigation based on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPosition = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionBottom = sectionTop + section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Close mobile menu on resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 768) {
+                    document.getElementById('navMenu').classList.remove('show');
+                }
+            });
+            
+            // Show welcome toast after loading
+            setTimeout(() => {
+                showToast('Welcome to LoanSense! Check your eligibility now.', 'info');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

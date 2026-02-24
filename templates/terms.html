@@ -1,0 +1,1998 @@
+{% extends "base.html" %}
+
+{% block title %}Terms of Service - LoanSense AI{% endblock %}
+
+{% block content %}
+<!-- Terms Hero Section -->
+<section class="terms-hero">
+    <div class="hero-gradient"></div>
+    
+    <!-- Floating Legal Icons -->
+    <div class="floating-elements">
+        <div class="float-icon">📜</div>
+        <div class="float-icon">⚖️</div>
+        <div class="float-icon">🔏</div>
+        <div class="float-icon">📋</div>
+        <div class="float-icon">✅</div>
+        <div class="float-icon">📄</div>
+    </div>
+
+    <div class="container">
+        <div class="hero-content animate-slide-up">
+            <!-- Hero Badge -->
+            <div class="hero-badge">
+                <span class="badge-pulse"></span>
+                <span class="badge-text">📜 Last Updated: January 24, 2024</span>
+            </div>
+
+            <h1 class="hero-title">
+                Terms of <span class="gradient-text">Service</span>
+            </h1>
+            
+            <p class="hero-subtitle">
+                Please read these terms carefully before using LoanSense. By using our service, 
+                you agree to be bound by these terms.
+            </p>
+
+            <!-- Acceptance Bar -->
+            <div class="acceptance-bar glass-card">
+                <div class="acceptance-content">
+                    <span class="acceptance-icon">✓</span>
+                    <span class="acceptance-text">By continuing to use LoanSense, you agree to our Terms of Service and Privacy Policy</span>
+                </div>
+                <button class="acceptance-btn" onclick="acceptTerms()">
+                    <span class="btn-text">I Agree</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+
+            <!-- Quick Navigation -->
+            <div class="terms-quick-nav">
+                <a href="#agreement" class="quick-nav-item">Agreement</a>
+                <a href="#eligibility" class="quick-nav-item">Eligibility</a>
+                <a href="#accounts" class="quick-nav-item">Accounts</a>
+                <a href="#payments" class="quick-nav-item">Payments</a>
+                <a href="#intellectual-property" class="quick-nav-item">IP Rights</a>
+                <a href="#limitations" class="quick-nav-item">Limitations</a>
+                <a href="#termination" class="quick-nav-item">Termination</a>
+                <a href="#governing-law" class="quick-nav-item">Governing Law</a>
+                <a href="#contact" class="quick-nav-item">Contact</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Terms Content Section -->
+<section class="terms-content">
+    <div class="container">
+        <div class="content-wrapper">
+            <!-- Table of Contents (Sticky) -->
+            <aside class="terms-sidebar">
+                <div class="toc-card glass-card">
+                    <h3 class="toc-title">Contents</h3>
+                    <ul class="toc-list">
+                        <li><a href="#agreement" class="toc-link active">1. Agreement to Terms</a></li>
+                        <li><a href="#eligibility" class="toc-link">2. Eligibility</a></li>
+                        <li><a href="#accounts" class="toc-link">3. User Accounts</a></li>
+                        <li><a href="#subscriptions" class="toc-link">4. Subscriptions & Payments</a></li>
+                        <li><a href="#refunds" class="toc-link">5. Refund Policy</a></li>
+                        <li><a href="#intellectual-property" class="toc-link">6. Intellectual Property</a></li>
+                        <li><a href="#user-content" class="toc-link">7. User Content</a></li>
+                        <li><a href="#prohibited" class="toc-link">8. Prohibited Activities</a></li>
+                        <li><a href="#limitations" class="toc-link">9. Limitations of Liability</a></li>
+                        <li><a href="#disclaimers" class="toc-link">10. Disclaimers</a></li>
+                        <li><a href="#indemnification" class="toc-link">11. Indemnification</a></li>
+                        <li><a href="#termination" class="toc-link">12. Termination</a></li>
+                        <li><a href="#governing-law" class="toc-link">13. Governing Law</a></li>
+                        <li><a href="#changes" class="toc-link">14. Changes to Terms</a></li>
+                        <li><a href="#contact" class="toc-link">15. Contact Information</a></li>
+                    </ul>
+
+                    <!-- Download Options -->
+                    <div class="download-options">
+                        <h4 class="download-title">Download Terms</h4>
+                        <a href="#" class="download-link" onclick="downloadTerms('pdf')">
+                            <span class="link-icon">📥</span>
+                            <span class="link-text">PDF Version</span>
+                        </a>
+                        <a href="#" class="download-link" onclick="downloadTerms('txt')">
+                            <span class="link-icon">📄</span>
+                            <span class="link-text">Plain Text</span>
+                        </a>
+                    </div>
+
+                    <!-- Language Selector -->
+                    <div class="language-selector">
+                        <h4 class="language-title">Read in</h4>
+                        <div class="language-options">
+                            <button class="language-btn active">English</button>
+                            <button class="language-btn">Español</button>
+                            <button class="language-btn">Français</button>
+                            <button class="language-btn">Deutsch</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Terms Content -->
+            <div class="terms-main">
+                <!-- Agreement to Terms -->
+                <section id="agreement" class="terms-section">
+                    <h2 class="section-title">1. Agreement to Terms</h2>
+                    <div class="section-content glass-card">
+                        <p class="lead-text">
+                            Welcome to LoanSense ("Company," "we," "our," "us"). By accessing or using our website, mobile application, or any services provided by LoanSense (collectively, the "Services"), you agree to be bound by these Terms of Service ("Terms").
+                        </p>
+                        <p>
+                            If you do not agree to all of these Terms, you may not access or use the Services. These Terms apply to all visitors, users, and others who access or use the Services.
+                        </p>
+                        
+                        <div class="info-box">
+                            <span class="info-icon">ℹ️</span>
+                            <span class="info-text">
+                                <strong>Note:</strong> These Terms constitute a legally binding agreement between you and LoanSense. Please read them carefully.
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Eligibility -->
+                <section id="eligibility" class="terms-section">
+                    <h2 class="section-title">2. Eligibility</h2>
+                    <div class="section-content glass-card">
+                        <p>By using our Services, you represent and warrant that:</p>
+                        
+                        <ul class="terms-list">
+                            <li class="list-item">
+                                <span class="list-icon">✓</span>
+                                <span class="list-text">You are at least 18 years of age</span>
+                            </li>
+                            <li class="list-item">
+                                <span class="list-icon">✓</span>
+                                <span class="list-text">You have the legal capacity to enter into a binding contract</span>
+                            </li>
+                            <li class="list-item">
+                                <span class="list-icon">✓</span>
+                                <span class="list-text">You are not located in a country that is subject to a U.S. government embargo</span>
+                            </li>
+                            <li class="list-item">
+                                <span class="list-icon">✓</span>
+                                <span class="list-text">You will comply with these Terms and all applicable laws</span>
+                            </li>
+                        </ul>
+
+                        <div class="warning-box">
+                            <span class="warning-icon">⚠️</span>
+                            <span class="warning-text">
+                                LoanSense is not intended for users under 18. If we learn that anyone under 18 has provided personal information, we will delete it immediately.
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- User Accounts -->
+                <section id="accounts" class="terms-section">
+                    <h2 class="section-title">3. User Accounts</h2>
+                    <div class="section-content glass-card">
+                        <p>To access certain features of our Services, you may need to create an account. You are responsible for:</p>
+                        
+                        <div class="account-responsibilities">
+                            <div class="responsibility-item">
+                                <span class="resp-icon">🔒</span>
+                                <div class="resp-content">
+                                    <h4>Account Security</h4>
+                                    <p>Maintaining the confidentiality of your password and account</p>
+                                </div>
+                            </div>
+                            <div class="responsibility-item">
+                                <span class="resp-icon">📧</span>
+                                <div class="resp-content">
+                                    <h4>Accurate Information</h4>
+                                    <p>Providing accurate, current, and complete information</p>
+                                </div>
+                            </div>
+                            <div class="responsibility-item">
+                                <span class="resp-icon">🔄</span>
+                                <div class="resp-content">
+                                    <h4>Timely Updates</h4>
+                                    <p>Updating your information as necessary</p>
+                                </div>
+                            </div>
+                            <div class="responsibility-item">
+                                <span class="resp-icon">📋</span>
+                                <div class="resp-content">
+                                    <h4>All Activities</h4>
+                                    <p>All activities that occur under your account</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="notification-box">
+                            <span class="notif-icon">📢</span>
+                            <span class="notif-text">
+                                You must notify us immediately of any unauthorized use of your account.
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Subscriptions & Payments -->
+                <section id="subscriptions" class="terms-section">
+                    <h2 class="section-title">4. Subscriptions & Payments</h2>
+                    <div class="section-content glass-card">
+                        <h3 class="subsection-title">4.1 Subscription Plans</h3>
+                        <p>LoanSense offers both free and paid subscription plans. Paid plans are billed on a monthly or annual basis as selected.</p>
+
+                        <h3 class="subsection-title">4.2 Payment Terms</h3>
+                        <p>By purchasing a paid subscription, you agree to pay the applicable fees. All payments are non-refundable except as expressly provided in our Refund Policy.</p>
+
+                        <div class="payment-table">
+                            <div class="payment-row header">
+                                <div class="payment-col">Plan</div>
+                                <div class="payment-col">Billing Cycle</div>
+                                <div class="payment-col">Price</div>
+                                <div class="payment-col">Cancellation</div>
+                            </div>
+                            <div class="payment-row">
+                                <div class="payment-col">Free</div>
+                                <div class="payment-col">N/A</div>
+                                <div class="payment-col">$0</div>
+                                <div class="payment-col">Anytime</div>
+                            </div>
+                            <div class="payment-row">
+                                <div class="payment-col">Pro</div>
+                                <div class="payment-col">Monthly</div>
+                                <div class="payment-col">$19/month</div>
+                                <div class="payment-col">Anytime</div>
+                            </div>
+                            <div class="payment-row">
+                                <div class="payment-col">Pro</div>
+                                <div class="payment-col">Yearly</div>
+                                <div class="payment-col">$182/year</div>
+                                <div class="payment-col">Anytime</div>
+                            </div>
+                            <div class="payment-row">
+                                <div class="payment-col">Enterprise</div>
+                                <div class="payment-col">Monthly</div>
+                                <div class="payment-col">$49/month</div>
+                                <div class="payment-col">Anytime</div>
+                            </div>
+                        </div>
+
+                        <h3 class="subsection-title">4.3 Automatic Renewal</h3>
+                        <p>Paid subscriptions automatically renew at the end of each billing period unless cancelled. You can cancel at any time through your account settings.</p>
+
+                        <div class="tip-box">
+                            <span class="tip-icon">💡</span>
+                            <span class="tip-text">
+                                You will receive an email reminder 7 days before any automatic renewal.
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Refund Policy -->
+                <section id="refunds" class="terms-section">
+                    <h2 class="section-title">5. Refund Policy</h2>
+                    <div class="section-content glass-card">
+                        <p>We want you to be satisfied with LoanSense. Our refund policy is as follows:</p>
+
+                        <div class="refund-grid">
+                            <div class="refund-card">
+                                <span class="refund-icon">💰</span>
+                                <h4 class="refund-title">30-Day Money Back</h4>
+                                <p class="refund-text">Full refund within 30 days of purchase for any reason</p>
+                            </div>
+                            <div class="refund-card">
+                                <span class="refund-icon">📅</span>
+                                <h4 class="refund-title">Prorated Refunds</h4>
+                                <p class="refund-text">For cancellations after 30 days, prorated refund for remaining time</p>
+                            </div>
+                            <div class="refund-card">
+                                <span class="refund-icon">❌</span>
+                                <h4 class="refund-title">No Refunds</h4>
+                                <p class="refund-text">After 60 days, no refunds except for service outages</p>
+                            </div>
+                        </div>
+
+                        <p class="refund-note">
+                            To request a refund, contact us at <a href="mailto:billing@loansense.com">billing@loansense.com</a> with your account details and reason for refund.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Intellectual Property -->
+                <section id="intellectual-property" class="terms-section">
+                    <h2 class="section-title">6. Intellectual Property</h2>
+                    <div class="section-content glass-card">
+                        <h3 class="subsection-title">6.1 Our IP</h3>
+                        <p>The Services, including all content, features, and functionality, are owned by LoanSense and protected by international copyright, trademark, patent, trade secret, and other intellectual property laws.</p>
+
+                        <div class="ip-highlight">
+                            <span class="ip-icon">®️</span>
+                            <div class="ip-content">
+                                <h4>LoanSense® is a registered trademark</h4>
+                                <p>All rights reserved. Unauthorized use is prohibited.</p>
+                            </div>
+                        </div>
+
+                        <h3 class="subsection-title">6.2 License to Use</h3>
+                        <p>We grant you a limited, non-exclusive, non-transferable, revocable license to use the Services for your personal or business purposes in accordance with these Terms.</p>
+
+                        <div class="restrictions-box">
+                            <h4 class="restrictions-title">You may not:</h4>
+                            <ul class="restrictions-list">
+                                <li>Copy, modify, or create derivative works</li>
+                                <li>Reverse engineer, decompile, or disassemble</li>
+                                <li>Sell, rent, lease, or sublicense</li>
+                                <li>Remove any copyright or proprietary notices</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- User Content -->
+                <section id="user-content" class="terms-section">
+                    <h2 class="section-title">7. User Content</h2>
+                    <div class="section-content glass-card">
+                        <h3 class="subsection-title">7.1 Your Content</h3>
+                        <p>You retain all rights to any content you submit, post, or display on or through the Services ("User Content").</p>
+
+                        <h3 class="subsection-title">7.2 License to Us</h3>
+                        <p>By submitting User Content, you grant us a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, adapt, publish, and display such content solely for the purpose of providing and improving the Services.</p>
+
+                        <div class="data-usage-box">
+                            <span class="data-icon">📊</span>
+                            <div class="data-content">
+                                <h4>Data Usage for AI Training</h4>
+                                <p>We may use anonymized User Content to train and improve our AI models. You can opt out of this in your account settings.</p>
+                            </div>
+                        </div>
+
+                        <h3 class="subsection-title">7.3 Your Responsibilities</h3>
+                        <p>You are solely responsible for your User Content and the consequences of posting or publishing it.</p>
+                    </div>
+                </section>
+
+                <!-- Prohibited Activities -->
+                <section id="prohibited" class="terms-section">
+                    <h2 class="section-title">8. Prohibited Activities</h2>
+                    <div class="section-content glass-card">
+                        <p>You may not engage in any of the following prohibited activities:</p>
+
+                        <div class="prohibited-grid">
+                            <div class="prohibited-item">
+                                <span class="prohibited-icon">🚫</span>
+                                <span class="prohibited-text">Illegal purposes or activities</span>
+                            </div>
+                            <div class="prohibited-item">
+                                <span class="prohibited-icon">🛡️</span>
+                                <span class="prohibited-text">Circumventing security measures</span>
+                            </div>
+                            <div class="prohibited-item">
+                                <span class="prohibited-icon">📧</span>
+                                <span class="prohibited-text">Spamming or phishing</span>
+                            </div>
+                            <div class="prohibited-item">
+                                <span class="prohibited-icon">🔍</span>
+                                <span class="prohibited-text">Scraping or data mining</span>
+                            </div>
+                            <div class="prohibited-item">
+                                <span class="prohibited-icon">📈</span>
+                                <span class="prohibited-text">Manipulating prediction results</span>
+                            </div>
+                            <div class="prohibited-item">
+                                <span class="prohibited-icon">👥</span>
+                                <span class="prohibited-text">Impersonating others</span>
+                            </div>
+                            <div class="prohibited-item">
+                                <span class="prohibited-icon">📋</span>
+                                <span class="prohibited-text">Infringing intellectual property</span>
+                            </div>
+                            <div class="prohibited-item">
+                                <span class="prohibited-icon">⚙️</span>
+                                <span class="prohibited-text">Interfering with service operation</span>
+                            </div>
+                        </div>
+
+                        <div class="enforcement-box">
+                            <span class="enforcement-icon">⚖️</span>
+                            <span class="enforcement-text">
+                                We reserve the right to investigate and take appropriate legal action against anyone who violates these prohibitions.
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Limitations of Liability -->
+                <section id="limitations" class="terms-section">
+                    <h2 class="section-title">9. Limitations of Liability</h2>
+                    <div class="section-content glass-card">
+                        <p>To the maximum extent permitted by law, in no event shall LoanSense, its affiliates, officers, directors, employees, or agents be liable for:</p>
+
+                        <ul class="liability-list">
+                            <li>Any indirect, incidental, special, consequential, or punitive damages</li>
+                            <li>Loss of profits, revenue, data, or business opportunities</li>
+                            <li>Service interruptions or errors</li>
+                            <li>Damages exceeding the amount you paid us in the past 12 months</li>
+                        </ul>
+
+                        <div class="limitation-note">
+                            <span class="note-icon">📝</span>
+                            <span class="note-text">
+                                Some jurisdictions do not allow the exclusion of certain warranties or limitations of liability, so some of the above may not apply to you.
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Disclaimers -->
+                <section id="disclaimers" class="terms-section">
+                    <h2 class="section-title">10. Disclaimers</h2>
+                    <div class="section-content glass-card">
+                        <p>The Services are provided on an "AS IS" and "AS AVAILABLE" basis. We make no warranties or representations about:</p>
+
+                        <div class="disclaimer-grid">
+                            <div class="disclaimer-item">
+                                <span class="disclaimer-icon">📊</span>
+                                <span class="disclaimer-text">Accuracy of predictions (not guaranteed)</span>
+                            </div>
+                            <div class="disclaimer-item">
+                                <span class="disclaimer-icon">⏱️</span>
+                                <span class="disclaimer-text">Uninterrupted service</span>
+                            </div>
+                            <div class="disclaimer-item">
+                                <span class="disclaimer-icon">🔒</span>
+                                <span class="disclaimer-text">Absolute security (despite best efforts)</span>
+                            </div>
+                            <div class="disclaimer-item">
+                                <span class="disclaimer-icon">📱</span>
+                                <span class="disclaimer-text">Compatibility with all devices</span>
+                            </div>
+                        </div>
+
+                        <div class="disclaimer-emphasis">
+                            <strong>Important:</strong> LoanSense predictions are for informational purposes only and do not constitute financial advice. Always consult with qualified financial professionals before making loan decisions.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Indemnification -->
+                <section id="indemnification" class="terms-section">
+                    <h2 class="section-title">11. Indemnification</h2>
+                    <div class="section-content glass-card">
+                        <p>You agree to indemnify, defend, and hold harmless LoanSense and its officers, directors, employees, and agents from and against any claims, liabilities, damages, losses, and expenses arising out of or in any way connected with:</p>
+
+                        <ul class="indemnity-list">
+                            <li>Your access to or use of the Services</li>
+                            <li>Your violation of these Terms</li>
+                            <li>Your violation of any third-party rights</li>
+                            <li>Your User Content</li>
+                        </ul>
+
+                        <div class="indemnity-note">
+                            We reserve the right to assume the exclusive defense and control of any matter subject to indemnification by you.
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Termination -->
+                <section id="termination" class="terms-section">
+                    <h2 class="section-title">12. Termination</h2>
+                    <div class="section-content glass-card">
+                        <h3 class="subsection-title">12.1 By You</h3>
+                        <p>You may terminate your account at any time through your account settings or by contacting us.</p>
+
+                        <h3 class="subsection-title">12.2 By Us</h3>
+                        <p>We may terminate or suspend your account immediately, without prior notice or liability, for any reason, including breach of Terms.</p>
+
+                        <h3 class="subsection-title">12.3 Effect of Termination</h3>
+                        <p>Upon termination, your right to use the Services will immediately cease. All provisions of these Terms which by their nature should survive termination shall survive.</p>
+
+                        <div class="termination-timeline">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <h4>Account Deletion Process</h4>
+                                <p>When you delete your account:</p>
+                                <ul>
+                                    <li>Immediate: Access revoked</li>
+                                    <li>30 days: Data retained for recovery</li>
+                                    <li>After 30 days: Permanent deletion</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Governing Law -->
+                <section id="governing-law" class="terms-section">
+                    <h2 class="section-title">13. Governing Law</h2>
+                    <div class="section-content glass-card">
+                        <p>These Terms shall be governed by the laws of the State of California, without regard to its conflict of law provisions.</p>
+
+                        <div class="law-details">
+                            <div class="law-item">
+                                <span class="law-icon">📍</span>
+                                <span class="law-text"><strong>Venue:</strong> San Francisco County, California</span>
+                            </div>
+                            <div class="law-item">
+                                <span class="law-icon">⏰</span>
+                                <span class="law-text"><strong>Statute of Limitations:</strong> Any claim must be filed within 1 year</span>
+                            </div>
+                            <div class="law-item">
+                                <span class="law-icon">⚖️</span>
+                                <span class="law-text"><strong>Dispute Resolution:</strong> Binding arbitration for disputes under $10,000</span>
+                            </div>
+                        </div>
+
+                        <div class="arbitration-notice">
+                            <h4>Arbitration Agreement</h4>
+                            <p>Most disputes can be resolved informally. If not, we both agree to resolve any dispute through binding individual arbitration, not in court, except for small claims court.</p>
+                            <p class="arbitration-opt-out">You may opt out of arbitration within 30 days of accepting these Terms by emailing legal@loansense.com.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Changes to Terms -->
+                <section id="changes" class="terms-section">
+                    <h2 class="section-title">14. Changes to Terms</h2>
+                    <div class="section-content glass-card">
+                        <p>We reserve the right to modify or replace these Terms at any time. If a revision is material, we will try to provide at least 30 days' notice prior to any new terms taking effect.</p>
+
+                        <div class="changes-timeline">
+                            <h4 class="timeline-title">Recent Updates</h4>
+                            <div class="timeline-item">
+                                <span class="timeline-date">Jan 24, 2024</span>
+                                <span class="timeline-change">Updated arbitration clause</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-date">Oct 15, 2023</span>
+                                <span class="timeline-change">Added data usage section</span>
+                            </div>
+                            <div class="timeline-item">
+                                <span class="timeline-date">Jul 1, 2023</span>
+                                <span class="timeline-change">Initial terms</span>
+                            </div>
+                        </div>
+
+                        <div class="notification-preference">
+                            <span class="pref-icon">🔔</span>
+                            <span class="pref-text">
+                                We'll notify you of material changes via email. You can opt out of non-material change notifications in your settings.
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contact Information -->
+                <section id="contact" class="terms-section">
+                    <h2 class="section-title">15. Contact Information</h2>
+                    <div class="section-content glass-card">
+                        <p>If you have any questions about these Terms, please contact us:</p>
+
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <span class="method-icon">📧</span>
+                                <div class="method-details">
+                                    <h4>Email</h4>
+                                    <a href="mailto:legal@loansense.com">legal@loansense.com</a>
+                                </div>
+                            </div>
+                            <div class="contact-method">
+                                <span class="method-icon">📞</span>
+                                <div class="method-details">
+                                    <h4>Phone</h4>
+                                    <a href="tel:+1234567890">+1 (234) 567-890</a>
+                                </div>
+                            </div>
+                            <div class="contact-method">
+                                <span class="method-icon">✉️</span>
+                                <div class="method-details">
+                                    <h4>Mail</h4>
+                                    <address>
+                                        LoanSense Legal Department<br>
+                                        123 AI Street, Tech City<br>
+                                        San Francisco, CA 94105<br>
+                                        United States
+                                    </address>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="response-time">
+                            <span class="time-icon">⏱️</span>
+                            <span class="time-text">Legal inquiries typically receive a response within 5 business days.</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Acceptance Footer -->
+<section class="acceptance-footer">
+    <div class="container">
+        <div class="footer-bar glass-card">
+            <div class="bar-content">
+                <span class="bar-icon">📜</span>
+                <span class="bar-text">By using LoanSense, you acknowledge that you have read and understood these Terms of Service.</span>
+            </div>
+            <div class="bar-actions">
+                <button class="bar-btn secondary" onclick="window.print()">
+                    <span class="btn-icon">🖨️</span>
+                    <span class="btn-text">Print</span>
+                </button>
+                <button class="bar-btn primary" onclick="acceptTerms()">
+                    <span class="btn-text">Accept Terms</span>
+                    <span class="btn-icon">✓</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Terms Page Specific Styles */
+
+/* Hero Section */
+.terms-hero {
+    position: relative;
+    padding: 4rem 0 2rem;
+    overflow: hidden;
+}
+
+.hero-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    z-index: 0;
+}
+
+.floating-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.float-icon {
+    position: absolute;
+    font-size: 4rem;
+    opacity: 0.1;
+    animation: floatAround 30s ease-in-out infinite;
+}
+
+.float-icon:nth-child(1) { top: 15%; left: 5%; animation-delay: 0s; }
+.float-icon:nth-child(2) { bottom: 20%; right: 10%; animation-delay: -3s; }
+.float-icon:nth-child(3) { top: 40%; right: 20%; animation-delay: -6s; }
+.float-icon:nth-child(4) { bottom: 30%; left: 15%; animation-delay: -9s; }
+.float-icon:nth-child(5) { top: 60%; left: 25%; animation-delay: -12s; }
+.float-icon:nth-child(6) { bottom: 40%; right: 30%; animation-delay: -15s; }
+
+@keyframes floatAround {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(40px, -30px) rotate(10deg); }
+    50% { transform: translate(60px, 30px) rotate(-5deg); }
+    75% { transform: translate(-30px, 50px) rotate(8deg); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    margin-bottom: 2rem;
+}
+
+.badge-pulse {
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+.badge-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Acceptance Bar */
+.acceptance-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    margin-bottom: 2rem;
+    background: rgba(16, 185, 129, 0.05);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.acceptance-content {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.acceptance-icon {
+    width: 24px;
+    height: 24px;
+    background: rgba(16, 185, 129, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #10b981;
+    font-size: 0.9rem;
+}
+
+.acceptance-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+}
+
+.acceptance-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.5rem;
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--radius-full);
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast) ease;
+}
+
+.acceptance-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+/* Quick Navigation */
+.terms-quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+
+.quick-nav-item {
+    padding: 0.4rem 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: all var(--transition-fast) ease;
+}
+
+.quick-nav-item:hover {
+    background: var(--gradient-primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Content Wrapper */
+.content-wrapper {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+@media (max-width: 992px) {
+    .content-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Sidebar */
+.terms-sidebar {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+.toc-card {
+    padding: 1.5rem;
+}
+
+.toc-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: white;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+}
+
+.toc-link {
+    display: block;
+    padding: 0.5rem 0;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: all var(--transition-fast) ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.toc-link:hover {
+    color: white;
+    transform: translateX(5px);
+}
+
+.toc-link.active {
+    color: var(--primary-500);
+    font-weight: 500;
+}
+
+/* Download Options */
+.download-options {
+    padding-top: 1rem;
+    margin-bottom: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.download-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.download-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-fast) ease;
+}
+
+.download-link:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: white;
+}
+
+.link-icon {
+    font-size: 1.1rem;
+}
+
+/* Language Selector */
+.language-selector {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.language-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.language-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.language-btn {
+    padding: 0.3rem 0.8rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all var(--transition-fast) ease;
+}
+
+.language-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.language-btn.active {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+}
+
+/* Main Content */
+.terms-main {
+    max-width: 900px;
+}
+
+.terms-section {
+    margin-bottom: 3rem;
+    scroll-margin-top: 100px;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.section-content {
+    padding: 2rem;
+}
+
+.lead-text {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+/* Info Box */
+.info-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: var(--radius-lg);
+    margin-top: 1.5rem;
+}
+
+.info-icon {
+    font-size: 1.2rem;
+}
+
+.info-text {
+    flex: 1;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.5;
+}
+
+/* Warning Box */
+.warning-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: var(--radius-lg);
+    margin-top: 1.5rem;
+}
+
+.warning-icon {
+    font-size: 1.2rem;
+}
+
+.warning-text {
+    flex: 1;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Terms List */
+.terms-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.list-icon {
+    color: #10b981;
+    font-size: 1rem;
+}
+
+.list-text {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Subsection */
+.subsection-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 1.5rem 0 1rem;
+    color: white;
+}
+
+/* Account Responsibilities */
+.account-responsibilities {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+@media (max-width: 768px) {
+    .account-responsibilities {
+        grid-template-columns: 1fr;
+    }
+}
+
+.responsibility-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.resp-icon {
+    font-size: 1.5rem;
+    min-width: 40px;
+}
+
+.resp-content h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: white;
+}
+
+.resp-content p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Notification Box */
+.notification-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: var(--radius-lg);
+    margin-top: 1.5rem;
+}
+
+.notif-icon {
+    font-size: 1.2rem;
+}
+
+.notif-text {
+    flex: 1;
+    color: #f59e0b;
+}
+
+/* Payment Table */
+.payment-table {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+}
+
+.payment-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 1rem;
+    padding: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.payment-row.header {
+    background: rgba(255, 255, 255, 0.03);
+    font-weight: 600;
+    color: white;
+}
+
+.payment-col {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Tip Box */
+.tip-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: var(--radius-lg);
+    margin-top: 1.5rem;
+}
+
+.tip-icon {
+    font-size: 1.2rem;
+}
+
+.tip-text {
+    flex: 1;
+    color: #10b981;
+}
+
+/* Refund Grid */
+.refund-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+@media (max-width: 768px) {
+    .refund-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.refund-card {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.refund-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+.refund-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.refund-text {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.refund-note {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.refund-note a {
+    color: var(--primary-500);
+    text-decoration: none;
+}
+
+.refund-note a:hover {
+    text-decoration: underline;
+}
+
+/* IP Highlight */
+.ip-highlight {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: var(--radius-lg);
+    margin: 1.5rem 0;
+}
+
+.ip-icon {
+    font-size: 2.5rem;
+}
+
+.ip-content h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: white;
+}
+
+.ip-content p {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Restrictions Box */
+.restrictions-box {
+    padding: 1.5rem;
+    background: rgba(239, 68, 68, 0.05);
+    border-radius: var(--radius-lg);
+    margin: 1.5rem 0;
+}
+
+.restrictions-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: #ef4444;
+}
+
+.restrictions-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.restrictions-list li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.restrictions-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #ef4444;
+}
+
+/* Data Usage Box */
+.data-usage-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: rgba(16, 185, 129, 0.05);
+    border-radius: var(--radius-lg);
+    margin: 1.5rem 0;
+}
+
+.data-icon {
+    font-size: 2rem;
+}
+
+.data-content h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: white;
+}
+
+.data-content p {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Prohibited Grid */
+.prohibited-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+@media (max-width: 992px) {
+    .prohibited-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .prohibited-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.prohibited-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: rgba(239, 68, 68, 0.05);
+    border-radius: var(--radius-lg);
+}
+
+.prohibited-icon {
+    font-size: 1.1rem;
+}
+
+.prohibited-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+/* Enforcement Box */
+.enforcement-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: var(--radius-lg);
+    margin-top: 1.5rem;
+}
+
+.enforcement-icon {
+    font-size: 1.2rem;
+}
+
+.enforcement-text {
+    flex: 1;
+    color: var(--primary-500);
+}
+
+/* Liability List */
+.liability-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+}
+
+.liability-list li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.liability-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--primary-500);
+}
+
+/* Limitation Note */
+.limitation-note {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(245, 158, 11, 0.1);
+    border-radius: var(--radius-lg);
+    margin-top: 1.5rem;
+}
+
+.note-icon {
+    font-size: 1.2rem;
+}
+
+.note-text {
+    flex: 1;
+    color: #f59e0b;
+    font-size: 0.9rem;
+}
+
+/* Disclaimer Grid */
+.disclaimer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+@media (max-width: 576px) {
+    .disclaimer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.disclaimer-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-lg);
+}
+
+.disclaimer-icon {
+    font-size: 1.2rem;
+}
+
+.disclaimer-text {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.disclaimer-emphasis {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(239, 68, 68, 0.05);
+    border-left: 4px solid #ef4444;
+    border-radius: var(--radius-lg);
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+}
+
+/* Indemnity List */
+.indemnity-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+}
+
+.indemnity-list li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.indemnity-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #ef4444;
+}
+
+.indemnity-note {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-lg);
+    color: rgba(255, 255, 255, 0.7);
+    font-style: italic;
+}
+
+/* Termination Timeline */
+.termination-timeline {
+    display: flex;
+    gap: 2rem;
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-lg);
+}
+
+.timeline-marker {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+}
+
+.timeline-marker::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+}
+
+.timeline-content h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.timeline-content p {
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.5rem;
+}
+
+.timeline-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.timeline-content ul li {
+    padding: 0.25rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.timeline-content ul li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--primary-500);
+}
+
+/* Law Details */
+.law-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.law-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-lg);
+}
+
+.law-icon {
+    font-size: 1.2rem;
+    min-width: 30px;
+}
+
+.law-text {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Arbitration Notice */
+.arbitration-notice {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(99, 102, 241, 0.05);
+    border-radius: var(--radius-lg);
+}
+
+.arbitration-notice h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.arbitration-notice p {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.5rem;
+}
+
+.arbitration-opt-out {
+    font-style: italic;
+    color: var(--primary-500);
+}
+
+/* Changes Timeline */
+.changes-timeline {
+    margin: 1.5rem 0;
+}
+
+.timeline-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.timeline-date {
+    min-width: 100px;
+    color: var(--primary-500);
+    font-weight: 500;
+}
+
+.timeline-change {
+    flex: 1;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Notification Preference */
+.notification-preference {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(16, 185, 129, 0.05);
+    border-radius: var(--radius-lg);
+    margin-top: 1.5rem;
+}
+
+.pref-icon {
+    font-size: 1.2rem;
+}
+
+.pref-text {
+    flex: 1;
+    color: #10b981;
+}
+
+/* Contact Methods */
+.contact-methods {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+@media (max-width: 768px) {
+    .contact-methods {
+        grid-template-columns: 1fr;
+    }
+}
+
+.contact-method {
+    display: flex;
+    gap: 1rem;
+}
+
+.method-icon {
+    font-size: 1.5rem;
+    min-width: 40px;
+}
+
+.method-details h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: white;
+}
+
+.method-details a {
+    color: var(--primary-500);
+    text-decoration: none;
+    transition: color var(--transition-fast) ease;
+}
+
+.method-details a:hover {
+    color: var(--primary-400);
+}
+
+.method-details address {
+    font-style: normal;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.5;
+}
+
+/* Response Time */
+.response-time {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: var(--radius-lg);
+    color: #10b981;
+}
+
+/* Acceptance Footer */
+.acceptance-footer {
+    padding: 3rem 0 5rem;
+}
+
+.footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+    .footer-bar {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+}
+
+.bar-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bar-icon {
+    font-size: 1.5rem;
+}
+
+.bar-text {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.bar-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.bar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.5rem;
+    border-radius: var(--radius-full);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all var(--transition-fast) ease;
+}
+
+.bar-btn.primary {
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+}
+
+.bar-btn.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.bar-btn.secondary {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.bar-btn.secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+/* Animations */
+.animate-slide-up {
+    animation: slideUp var(--transition-base) ease forwards;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .acceptance-bar {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+    
+    .acceptance-content {
+        flex-direction: column;
+    }
+    
+    .quick-nav-item {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.8rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .account-responsibilities {
+        grid-template-columns: 1fr;
+    }
+    
+    .refund-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .prohibited-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .disclaimer-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-methods {
+        grid-template-columns: 1fr;
+    }
+    
+    .timeline-item {
+        flex-direction: column;
+        gap: 0.25rem;
+        align-items: flex-start;
+    }
+}
+</style>
+
+<script>
+// TOC Link Highlighting
+document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('.terms-section');
+    const navLinks = document.querySelectorAll('.toc-link');
+    
+    window.addEventListener('scroll', () => {
+        let current = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 150;
+            const sectionHeight = section.clientHeight;
+            
+            if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                current = section.getAttribute('id');
+            }
+        });
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('.toc-link, .quick-nav-item').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+            targetElement.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// Accept Terms
+function acceptTerms() {
+    showToast('Terms Accepted', 'Thank you for accepting our Terms of Service', 'success');
+    
+    // In a real app, you would store this acceptance in the user's record
+    localStorage.setItem('termsAccepted', 'true');
+    localStorage.setItem('termsAcceptedDate', new Date().toISOString());
+}
+
+// Download Terms
+function downloadTerms(format) {
+    const content = generateTermsText();
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `LoanSense_Terms_of_Service.${format === 'pdf' ? 'pdf' : 'txt'}`;
+    a.click();
+    window.URL.revokeObjectURL(url);
+    
+    showToast('Download Started', `Terms of Service downloaded as ${format.toUpperCase()}`, 'success');
+}
+
+// Generate Terms Text for Download
+function generateTermsText() {
+    return `LOANSENSE TERMS OF SERVICE
+Last Updated: January 24, 2024
+
+1. AGREEMENT TO TERMS
+Welcome to LoanSense. By accessing or using our services, you agree to be bound by these Terms of Service.
+
+2. ELIGIBILITY
+You must be at least 18 years old to use LoanSense.
+
+3. USER ACCOUNTS
+You are responsible for maintaining your account security and providing accurate information.
+
+4. SUBSCRIPTIONS & PAYMENTS
+Paid plans are billed monthly or annually. Subscriptions automatically renew unless cancelled.
+
+5. REFUND POLICY
+30-day money-back guarantee. Prorated refunds available after 30 days.
+
+6. INTELLECTUAL PROPERTY
+LoanSense and its content are protected by copyright and trademark laws.
+
+7. USER CONTENT
+You retain rights to your content but grant us license to use it for service improvement.
+
+8. PROHIBITED ACTIVITIES
+No illegal use, security circumvention, scraping, or service interference.
+
+9. LIMITATIONS OF LIABILITY
+We are not liable for indirect damages or losses beyond amounts paid.
+
+10. DISCLAIMERS
+Services provided "AS IS" without warranties. Predictions are for informational purposes only.
+
+11. INDEMNIFICATION
+You agree to indemnify LoanSense from claims arising from your use.
+
+12. TERMINATION
+Either party may terminate at any time. Data retained for 30 days post-termination.
+
+13. GOVERNING LAW
+California law governs. Disputes resolved through binding arbitration.
+
+14. CHANGES TO TERMS
+We may update terms with 30 days notice for material changes.
+
+15. CONTACT
+Email: legal@loansense.com | Phone: +1 (234) 567-890
+
+For complete terms, visit https://loansense.com/terms
+`;
+}
+
+// Language Switching
+document.querySelectorAll('.language-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        document.querySelectorAll('.language-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        showToast('Language Changed', `Terms now displayed in ${this.textContent}`, 'info');
+    });
+});
+
+// Print Function
+window.print = function() {
+    window.print();
+};
+
+// Check if terms already accepted on load
+document.addEventListener('DOMContentLoaded', function() {
+    const accepted = localStorage.getItem('termsAccepted');
+    if (accepted === 'true') {
+        const acceptBtn = document.querySelector('.acceptance-btn');
+        if (acceptBtn) {
+            acceptBtn.innerHTML = '<span class="btn-text">Terms Accepted</span> <span class="btn-icon">✓</span>';
+            acceptBtn.style.background = 'rgba(16, 185, 129, 0.2)';
+            acceptBtn.style.color = '#10b981';
+        }
+    }
+});
+
+// Toast Notification
+function showToast(title, message, type = 'info') {
+    if (typeof window.LoanAI !== 'undefined' && window.LoanAI.showToast) {
+        window.LoanAI.showToast(title, message, type);
+    } else {
+        console.log(`${type}: ${title} - ${message}`);
+    }
+}
+</script>
+{% endblock %}

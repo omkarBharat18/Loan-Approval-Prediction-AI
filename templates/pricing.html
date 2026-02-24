@@ -1,0 +1,1383 @@
+{% extends "base.html" %}
+
+{% block title %}Pricing Plans - LoanSense AI{% endblock %}
+
+{% block content %}
+<!-- Pricing Hero Section -->
+<section class="pricing-hero">
+    <div class="hero-gradient"></div>
+    
+    <!-- Floating Price Tags -->
+    <div class="floating-elements">
+        <div class="float-icon">💰</div>
+        <div class="float-icon">💎</div>
+        <div class="float-icon">⭐</div>
+        <div class="float-icon">🎯</div>
+        <div class="float-icon">🚀</div>
+        <div class="float-icon">✨</div>
+    </div>
+
+    <div class="container">
+        <div class="hero-content animate-slide-up">
+            <!-- Hero Badge -->
+            <div class="hero-badge">
+                <span class="badge-pulse"></span>
+                <span class="badge-text">🎉 30-Day Money-Back Guarantee</span>
+            </div>
+
+            <h1 class="hero-title">
+                Simple, <span class="gradient-text">Transparent</span> Pricing
+            </h1>
+            
+            <p class="hero-subtitle">
+                Choose the perfect plan for your needs. All plans include our core AI prediction engine.
+                Upgrade or cancel anytime.
+            </p>
+
+            <!-- Billing Toggle -->
+            <div class="billing-toggle">
+                <span class="toggle-label monthly active">Monthly</span>
+                <label class="switch">
+                    <input type="checkbox" id="billingToggle" onchange="toggleBilling()">
+                    <span class="slider round"></span>
+                </label>
+                <span class="toggle-label yearly">Yearly <span class="save-badge">Save 20%</span></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Cards Section -->
+<section class="pricing-cards">
+    <div class="container">
+        <div class="pricing-grid">
+            <!-- Free Plan -->
+            <div class="pricing-card glass-card animate-scale">
+                <div class="card-header">
+                    <span class="plan-icon">🌱</span>
+                    <h3 class="plan-name">Free</h3>
+                    <p class="plan-description">Perfect for trying out LoanSense</p>
+                </div>
+                
+                <div class="plan-price monthly-price active">
+                    <span class="currency">$</span>
+                    <span class="amount">0</span>
+                    <span class="period">/month</span>
+                </div>
+                <div class="plan-price yearly-price">
+                    <span class="currency">$</span>
+                    <span class="amount">0</span>
+                    <span class="period">/year</span>
+                </div>
+
+                <ul class="plan-features">
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">3 predictions per month</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">Basic eligibility check</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">Email support</span>
+                    </li>
+                    <li class="feature-item disabled">
+                        <span class="feature-icon">✗</span>
+                        <span class="feature-text">Detailed reports</span>
+                    </li>
+                    <li class="feature-item disabled">
+                        <span class="feature-icon">✗</span>
+                        <span class="feature-text">API access</span>
+                    </li>
+                    <li class="feature-item disabled">
+                        <span class="feature-icon">✗</span>
+                        <span class="feature-text">Historical tracking</span>
+                    </li>
+                </ul>
+
+                <a href="/" class="plan-button secondary">
+                    <span class="button-text">Get Started</span>
+                    <span class="button-icon">→</span>
+                </a>
+
+                <div class="plan-note">No credit card required</div>
+            </div>
+
+            <!-- Pro Plan (Most Popular) -->
+            <div class="pricing-card glass-card popular animate-scale delay-1">
+                <div class="popular-badge">Most Popular</div>
+                <div class="card-header">
+                    <span class="plan-icon">⭐</span>
+                    <h3 class="plan-name">Pro</h3>
+                    <p class="plan-description">For serious loan applicants</p>
+                </div>
+                
+                <div class="plan-price monthly-price active">
+                    <span class="currency">$</span>
+                    <span class="amount">19</span>
+                    <span class="period">/month</span>
+                </div>
+                <div class="plan-price yearly-price">
+                    <span class="currency">$</span>
+                    <span class="amount">182</span>
+                    <span class="period">/year</span>
+                    <span class="savings">Save $46</span>
+                </div>
+
+                <ul class="plan-features">
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">Unlimited predictions</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">Advanced eligibility analysis</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">Priority email support</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">Detailed PDF reports</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">API access (1000 calls/month)</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">30-day history tracking</span>
+                    </li>
+                    <li class="feature-item highlight">
+                        <span class="feature-icon">🔥</span>
+                        <span class="feature-text">Recommendation engine</span>
+                    </li>
+                </ul>
+
+                <a href="/" class="plan-button primary">
+                    <span class="button-text">Start Pro Trial</span>
+                    <span class="button-icon">→</span>
+                </a>
+
+                <div class="plan-note">14-day free trial • Cancel anytime</div>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="pricing-card glass-card animate-scale delay-2">
+                <div class="card-header">
+                    <span class="plan-icon">🏢</span>
+                    <h3 class="plan-name">Enterprise</h3>
+                    <p class="plan-description">For businesses and institutions</p>
+                </div>
+                
+                <div class="plan-price monthly-price active">
+                    <span class="currency">$</span>
+                    <span class="amount">49</span>
+                    <span class="period">/month</span>
+                </div>
+                <div class="plan-price yearly-price">
+                    <span class="currency">$</span>
+                    <span class="amount">470</span>
+                    <span class="period">/year</span>
+                    <span class="savings">Save $118</span>
+                </div>
+
+                <ul class="plan-features">
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">Unlimited predictions</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">Bulk application processing</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">24/7 priority support</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">Custom branded reports</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">Unlimited API access</span>
+                    </li>
+                    <li class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">1-year history tracking</span>
+                    </li>
+                    <li class="feature-item highlight">
+                        <span class="feature-icon">👥</span>
+                        <span class="feature-text">Team accounts (up to 10)</span>
+                    </li>
+                    <li class="feature-item highlight">
+                        <span class="feature-icon">📊</span>
+                        <span class="feature-text">Advanced analytics dashboard</span>
+                    </li>
+                </ul>
+
+                <a href="/contact" class="plan-button secondary">
+                    <span class="button-text">Contact Sales</span>
+                    <span class="button-icon">💬</span>
+                </a>
+
+                <div class="plan-note">Custom solutions available</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Feature Comparison Table -->
+<section class="comparison-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                Compare <span class="gradient-text">Features</span>
+            </h2>
+            <p class="section-subtitle">
+                Detailed breakdown of what's included in each plan
+            </p>
+        </div>
+
+        <div class="comparison-table glass-card">
+            <!-- Table Header -->
+            <div class="comparison-header">
+                <div class="feature-col">Features</div>
+                <div class="plan-col free">Free</div>
+                <div class="plan-col pro">Pro</div>
+                <div class="plan-col enterprise">Enterprise</div>
+            </div>
+
+            <!-- Feature Row 1 -->
+            <div class="comparison-row">
+                <div class="feature-col">
+                    <span class="feature-name">Monthly Predictions</span>
+                    <span class="feature-tooltip">ⓘ
+                        <span class="tooltip-text">Number of loan eligibility checks per month</span>
+                    </span>
+                </div>
+                <div class="plan-col free">3</div>
+                <div class="plan-col pro">Unlimited</div>
+                <div class="plan-col enterprise">Unlimited</div>
+            </div>
+
+            <!-- Feature Row 2 -->
+            <div class="comparison-row">
+                <div class="feature-col">Data Points Analyzed</div>
+                <div class="plan-col free">100+</div>
+                <div class="plan-col pro">500+</div>
+                <div class="plan-col enterprise">500+</div>
+            </div>
+
+            <!-- Feature Row 3 -->
+            <div class="comparison-row">
+                <div class="feature-col">Prediction Accuracy</div>
+                <div class="plan-col free">95%</div>
+                <div class="plan-col pro">98.5%</div>
+                <div class="plan-col enterprise">98.5%</div>
+            </div>
+
+            <!-- Feature Row 4 -->
+            <div class="comparison-row">
+                <div class="feature-col">Detailed Reports</div>
+                <div class="plan-col free">
+                    <span class="no">✗</span>
+                </div>
+                <div class="plan-col pro">
+                    <span class="yes">✓</span>
+                </div>
+                <div class="plan-col enterprise">
+                    <span class="yes">✓</span>
+                </div>
+            </div>
+
+            <!-- Feature Row 5 -->
+            <div class="comparison-row">
+                <div class="feature-col">PDF Export</div>
+                <div class="plan-col free">
+                    <span class="no">✗</span>
+                </div>
+                <div class="plan-col pro">
+                    <span class="yes">✓</span>
+                </div>
+                <div class="plan-col enterprise">
+                    <span class="yes">✓</span>
+                </div>
+            </div>
+
+            <!-- Feature Row 6 -->
+            <div class="comparison-row">
+                <div class="feature-col">API Access</div>
+                <div class="plan-col free">
+                    <span class="no">✗</span>
+                </div>
+                <div class="plan-col pro">1,000 calls/mo</div>
+                <div class="plan-col enterprise">Unlimited</div>
+            </div>
+
+            <!-- Feature Row 7 -->
+            <div class="comparison-row">
+                <div class="feature-col">History Tracking</div>
+                <div class="plan-col free">7 days</div>
+                <div class="plan-col pro">30 days</div>
+                <div class="plan-col enterprise">1 year</div>
+            </div>
+
+            <!-- Feature Row 8 -->
+            <div class="comparison-row">
+                <div class="feature-col">Support</div>
+                <div class="plan-col free">Email</div>
+                <div class="plan-col pro">Priority Email</div>
+                <div class="plan-col enterprise">24/7 Phone + Email</div>
+            </div>
+
+            <!-- Feature Row 9 -->
+            <div class="comparison-row">
+                <div class="feature-col">Team Members</div>
+                <div class="plan-col free">1</div>
+                <div class="plan-col pro">1</div>
+                <div class="plan-col enterprise">Up to 10</div>
+            </div>
+
+            <!-- Feature Row 10 -->
+            <div class="comparison-row">
+                <div class="feature-col">Custom Branding</div>
+                <div class="plan-col free">
+                    <span class="no">✗</span>
+                </div>
+                <div class="plan-col pro">
+                    <span class="no">✗</span>
+                </div>
+                <div class="plan-col enterprise">
+                    <span class="yes">✓</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Enterprise Features -->
+<section class="enterprise-section">
+    <div class="container">
+        <div class="enterprise-card glass-card">
+            <div class="enterprise-content">
+                <span class="enterprise-icon">🏢</span>
+                <h2 class="enterprise-title">Need a Custom Enterprise Solution?</h2>
+                <p class="enterprise-text">
+                    We offer tailored solutions for banks, financial institutions, and large organizations. 
+                    Get custom features, dedicated support, and volume discounts.
+                </p>
+                <div class="enterprise-features">
+                    <div class="feature">
+                        <span class="feature-icon">🔒</span>
+                        <span class="feature-text">SLA Guarantee</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🔐</span>
+                        <span class="feature-text">SSO Integration</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">📊</span>
+                        <span class="feature-text">Custom Analytics</span>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">👥</span>
+                        <span class="feature-text">Team Training</span>
+                    </div>
+                </div>
+                <a href="/contact" class="enterprise-button">
+                    <span class="button-text">Contact Enterprise Sales</span>
+                    <span class="button-icon">→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="pricing-faq">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                Pricing <span class="gradient-text">FAQ</span>
+            </h2>
+            <p class="section-subtitle">
+                Common questions about our pricing and plans
+            </p>
+        </div>
+
+        <div class="faq-grid">
+            <div class="faq-item glass-card">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I switch plans anytime?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! You can upgrade, downgrade, or cancel your plan at any time. Changes take effect immediately, and we'll prorate any differences in pricing.</p>
+                </div>
+            </div>
+
+            <div class="faq-item glass-card">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What payment methods do you accept?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and bank transfers for annual enterprise plans.</p>
+                </div>
+            </div>
+
+            <div class="faq-item glass-card">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is there a free trial?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! The Pro plan comes with a 14-day free trial. No credit card required. You can cancel anytime during the trial.</p>
+                </div>
+            </div>
+
+            <div class="faq-item glass-card">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What happens if I exceed my limits?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>We'll notify you when you're approaching your limits. You can upgrade your plan or purchase additional credits at any time.</p>
+                </div>
+            </div>
+
+            <div class="faq-item glass-card">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Do you offer refunds?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Absolutely! We offer a 30-day money-back guarantee on all paid plans. If you're not satisfied, contact us for a full refund.</p>
+                </div>
+            </div>
+
+            <div class="faq-item glass-card">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I get an invoice for my business?</span>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, all paid plans include automatic invoice generation. You can download invoices from your account dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust Badges -->
+<section class="trust-section">
+    <div class="container">
+        <div class="trust-grid">
+            <div class="trust-item">
+                <span class="trust-icon">🔒</span>
+                <span class="trust-text">256-bit SSL Secure</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">🔄</span>
+                <span class="trust-text">Cancel Anytime</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">💰</span>
+                <span class="trust-text">30-Day Refund</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">📊</span>
+                <span class="trust-text">Transparent Billing</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-card glass-card">
+            <h2 class="cta-title">Still Not Sure?</h2>
+            <p class="cta-text">
+                Try our free plan and see the power of AI-powered loan predictions for yourself.
+            </p>
+            <div class="cta-buttons">
+                <a href="/" class="cta-primary">
+                    <span class="button-text">Get Started Free</span>
+                    <span class="button-icon">→</span>
+                </a>
+                <a href="/contact" class="cta-secondary">
+                    <span class="button-text">Contact Support</span>
+                    <span class="button-icon">💬</span>
+                </a>
+            </div>
+            <p class="cta-note">No credit card required • Free plan includes 3 predictions</p>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Pricing Page Specific Styles */
+
+/* Hero Section */
+.pricing-hero {
+    position: relative;
+    padding: 4rem 0 2rem;
+    overflow: hidden;
+}
+
+.hero-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    z-index: 0;
+}
+
+.floating-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.float-icon {
+    position: absolute;
+    font-size: 4rem;
+    opacity: 0.1;
+    animation: floatAround 30s ease-in-out infinite;
+}
+
+.float-icon:nth-child(1) { top: 15%; left: 5%; animation-delay: 0s; }
+.float-icon:nth-child(2) { bottom: 20%; right: 10%; animation-delay: -3s; }
+.float-icon:nth-child(3) { top: 40%; right: 20%; animation-delay: -6s; }
+.float-icon:nth-child(4) { bottom: 30%; left: 15%; animation-delay: -9s; }
+.float-icon:nth-child(5) { top: 60%; left: 25%; animation-delay: -12s; }
+.float-icon:nth-child(6) { bottom: 40%; right: 30%; animation-delay: -15s; }
+
+@keyframes floatAround {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(40px, -30px) rotate(10deg); }
+    50% { transform: translate(60px, 30px) rotate(-5deg); }
+    75% { transform: translate(-30px, 50px) rotate(8deg); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    margin-bottom: 2rem;
+}
+
+.badge-pulse {
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+.badge-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 3rem;
+    line-height: 1.6;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Billing Toggle */
+.billing-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.toggle-label {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.6);
+    transition: color var(--transition-fast) ease;
+}
+
+.toggle-label.active {
+    color: white;
+    font-weight: 500;
+}
+
+.toggle-label.yearly {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.save-badge {
+    padding: 0.2rem 0.8rem;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: var(--radius-full);
+    color: #10b981;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: .4s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background: var(--gradient-primary);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* Pricing Cards */
+.pricing-cards {
+    padding: 3rem 0 5rem;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+.pricing-card {
+    padding: 2rem;
+    position: relative;
+    transition: all var(--transition-base) ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+}
+
+.pricing-card.popular {
+    transform: scale(1.05);
+    border: 2px solid var(--primary-500);
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+}
+
+.pricing-card.popular:hover {
+    transform: scale(1.05) translateY(-10px);
+}
+
+.popular-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.4rem 1.5rem;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.plan-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+.plan-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.plan-description {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+}
+
+/* Plan Price */
+.plan-price {
+    text-align: center;
+    margin-bottom: 2rem;
+    display: none;
+}
+
+.plan-price.active {
+    display: block;
+}
+
+.currency {
+    font-size: 1.5rem;
+    vertical-align: top;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.amount {
+    font-size: 4rem;
+    font-weight: 800;
+    color: white;
+    line-height: 1;
+}
+
+.period {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.savings {
+    display: block;
+    margin-top: 0.5rem;
+    color: #10b981;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Plan Features */
+.plan-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+    flex: 1;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.feature-item:last-child {
+    border-bottom: none;
+}
+
+.feature-item.disabled {
+    opacity: 0.5;
+}
+
+.feature-item.highlight {
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: var(--radius-lg);
+    padding: 0.75rem;
+    margin: 0.25rem 0;
+}
+
+.feature-icon {
+    font-size: 1.1rem;
+    min-width: 20px;
+}
+
+.feature-text {
+    flex: 1;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+}
+
+/* Plan Buttons */
+.plan-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 1rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-base) ease;
+    margin-bottom: 1rem;
+}
+
+.plan-button.primary {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.plan-button.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.plan-button.secondary {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.plan-button.secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+.plan-note {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.8rem;
+}
+
+/* Comparison Table */
+.comparison-section {
+    padding: 5rem 0;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.comparison-table {
+    max-width: 900px;
+    margin: 3rem auto 0;
+    overflow: hidden;
+}
+
+.comparison-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-weight: 600;
+}
+
+.feature-col {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.feature-tooltip {
+    position: relative;
+    cursor: help;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.tooltip-text {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 23, 42, 0.95);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-lg);
+    font-size: 0.8rem;
+    color: white;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-fast) ease;
+    z-index: 10;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.feature-tooltip:hover .tooltip-text {
+    opacity: 1;
+    visibility: visible;
+}
+
+.plan-col {
+    text-align: center;
+}
+
+.plan-col.free {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.plan-col.pro {
+    color: var(--primary-500);
+    font-weight: 500;
+}
+
+.plan-col.enterprise {
+    color: white;
+    font-weight: 500;
+}
+
+.comparison-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.comparison-row:last-child {
+    border-bottom: none;
+}
+
+.yes {
+    color: #10b981;
+    font-size: 1.2rem;
+}
+
+.no {
+    color: #ef4444;
+    font-size: 1.2rem;
+}
+
+/* Enterprise Section */
+.enterprise-section {
+    padding: 5rem 0;
+}
+
+.enterprise-card {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+}
+
+.enterprise-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+.enterprise-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.enterprise-text {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.enterprise-features {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.enterprise-features .feature {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.enterprise-features .feature-icon {
+    font-size: 1.2rem;
+}
+
+.enterprise-features .feature-text {
+    color: white;
+}
+
+.enterprise-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all var(--transition-base) ease;
+}
+
+.enterprise-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+/* FAQ Section */
+.pricing-faq {
+    padding: 5rem 0;
+}
+
+.faq-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    max-width: 1000px;
+    margin: 3rem auto 0;
+}
+
+@media (max-width: 768px) {
+    .faq-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.faq-item {
+    overflow: hidden;
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    cursor: pointer;
+    color: white;
+    font-weight: 500;
+    transition: all var(--transition-fast) ease;
+}
+
+.faq-question:hover {
+    color: var(--primary-500);
+}
+
+.faq-icon {
+    font-size: 1.5rem;
+    transition: transform var(--transition-fast) ease;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    padding: 0 1.5rem;
+    overflow: hidden;
+    transition: all var(--transition-base) ease;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 200px;
+    padding: 0 1.5rem 1.5rem;
+}
+
+/* Trust Section */
+.trust-section {
+    padding: 3rem 0;
+}
+
+.trust-grid {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.trust-icon {
+    font-size: 1.2rem;
+}
+
+.trust-text {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+}
+
+/* CTA Section */
+.cta-section {
+    padding: 4rem 0 6rem;
+}
+
+.cta-card {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 4rem;
+    text-align: center;
+}
+
+.cta-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.cta-text {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 2rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all var(--transition-base) ease;
+}
+
+.cta-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: white;
+    text-decoration: none;
+    transition: all var(--transition-base) ease;
+}
+
+.cta-secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+.cta-note {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.9rem;
+}
+
+/* Animations */
+.animate-scale {
+    animation: scaleIn var(--transition-base) ease forwards;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .billing-toggle {
+        flex-wrap: wrap;
+    }
+    
+    .comparison-header,
+    .comparison-row {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        font-size: 0.9rem;
+        padding: 1rem;
+    }
+    
+    .enterprise-features {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+    }
+    
+    .trust-grid {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .pricing-card.popular {
+        transform: scale(1);
+    }
+    
+    .pricing-card.popular:hover {
+        transform: scale(1) translateY(-10px);
+    }
+    
+    .comparison-table {
+        overflow-x: auto;
+    }
+    
+    .comparison-header,
+    .comparison-row {
+        min-width: 600px;
+    }
+}
+</style>
+
+<script>
+// Toggle billing (monthly/yearly)
+function toggleBilling() {
+    const isYearly = document.getElementById('billingToggle').checked;
+    const monthlyPrices = document.querySelectorAll('.monthly-price');
+    const yearlyPrices = document.querySelectorAll('.yearly-price');
+    const monthlyLabel = document.querySelector('.toggle-label.monthly');
+    const yearlyLabel = document.querySelector('.toggle-label.yearly');
+    
+    if (isYearly) {
+        monthlyPrices.forEach(price => price.classList.remove('active'));
+        yearlyPrices.forEach(price => price.classList.add('active'));
+        monthlyLabel.classList.remove('active');
+        yearlyLabel.classList.add('active');
+    } else {
+        yearlyPrices.forEach(price => price.classList.remove('active'));
+        monthlyPrices.forEach(price => price.classList.add('active'));
+        yearlyLabel.classList.remove('active');
+        monthlyLabel.classList.add('active');
+    }
+    
+    showToast('Billing Updated', `Switched to ${isYearly ? 'yearly' : 'monthly'} billing`, 'success');
+}
+
+// Toggle FAQ
+function toggleFAQ(element) {
+    const faqItem = element.closest('.faq-item');
+    faqItem.classList.toggle('active');
+}
+
+// Toast notification
+function showToast(title, message, type = 'info') {
+    if (typeof window.LoanAI !== 'undefined' && window.LoanAI.showToast) {
+        window.LoanAI.showToast(title, message, type);
+    } else {
+        console.log(`${type}: ${title} - ${message}`);
+    }
+}
+
+// Initialize on load
+document.addEventListener('DOMContentLoaded', function() {
+    // Add animation to pricing cards
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    });
+    
+    document.querySelectorAll('.pricing-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'all 0.6s ease';
+        observer.observe(card);
+    });
+});
+</script>
+{% endblock %}

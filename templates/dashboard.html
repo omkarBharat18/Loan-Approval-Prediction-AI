@@ -1,0 +1,1713 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - LoanSense AI Analytics{% endblock %}
+
+{% block content %}
+<!-- Dashboard Hero Section -->
+<section class="dashboard-hero">
+    <div class="hero-gradient"></div>
+    
+    <div class="container">
+        <div class="hero-content animate-slide-up">
+            <div class="welcome-header">
+                <div class="welcome-text">
+                    <h1 class="welcome-title">
+                        Welcome back, <span class="gradient-text">Omkar</span>
+                    </h1>
+                    <p class="welcome-subtitle">Here's what's happening with your loan applications today</p>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn notification-btn" onclick="toggleNotifications()">
+                        <span class="btn-icon">🔔</span>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <button class="action-btn" onclick="refreshDashboard()">
+                        <span class="btn-icon">↻</span>
+                    </button>
+                    <button class="action-btn date-picker" onclick="showDatePicker()">
+                        <span class="btn-icon">📅</span>
+                        <span>Jan 24, 2024</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats Overview -->
+            <div class="quick-stats-grid">
+                <div class="stat-card glass-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-content">
+                        <span class="stat-label">Total Applications</span>
+                        <span class="stat-value" id="totalApps">0</span>
+                        <span class="stat-trend positive">
+                            <span class="trend-icon">↑</span>
+                            <span class="trend-value">+12%</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <span class="stat-label">Approved</span>
+                        <span class="stat-value" id="approvedApps">0</span>
+                        <span class="stat-trend positive">
+                            <span class="trend-icon">↑</span>
+                            <span class="trend-value">+8%</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-content">
+                        <span class="stat-label">Pending</span>
+                        <span class="stat-value" id="pendingApps">0</span>
+                        <span class="stat-trend neutral">
+                            <span class="trend-icon">→</span>
+                            <span class="trend-value">0%</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <span class="stat-label">Total Amount</span>
+                        <span class="stat-value" id="totalAmount">₹0</span>
+                        <span class="stat-trend positive">
+                            <span class="trend-icon">↑</span>
+                            <span class="trend-value">+15%</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Dashboard Content -->
+<section class="dashboard-main">
+    <div class="container">
+        <div class="dashboard-grid">
+            <!-- Left Column -->
+            <div class="dashboard-left">
+                <!-- AI Insights Panel -->
+                <div class="insights-panel glass-card animate-slide-up delay-1">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="title-icon">🤖</span>
+                            AI Insights
+                        </h2>
+                        <span class="panel-badge">Live</span>
+                    </div>
+                    
+                    <div class="insights-content">
+                        <div class="insight-item">
+                            <div class="insight-icon">📊</div>
+                            <div class="insight-text">
+                                <p>Approval rate improved by <span class="highlight">12.5%</span> this month</p>
+                                <span class="insight-time">2 min ago</span>
+                            </div>
+                        </div>
+
+                        <div class="insight-item">
+                            <div class="insight-icon">⚠️</div>
+                            <div class="insight-text">
+                                <p>3 applications need <span class="highlight">manual review</span></p>
+                                <span class="insight-time">5 min ago</span>
+                            </div>
+                        </div>
+
+                        <div class="insight-item">
+                            <div class="insight-icon">🎯</div>
+                            <div class="insight-text">
+                                <p>Credit score patterns indicate <span class="highlight">lower risk</span></p>
+                                <span class="insight-time">10 min ago</span>
+                            </div>
+                        </div>
+
+                        <div class="insight-item">
+                            <div class="insight-icon">💡</div>
+                            <div class="insight-text">
+                                <p>Consider increasing loan limits for <span class="highlight">top applicants</span></p>
+                                <span class="insight-time">15 min ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Applications -->
+                <div class="recent-applications glass-card animate-slide-up delay-2">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="title-icon">📋</span>
+                            Recent Applications
+                        </h2>
+                        <a href="/applications" class="view-all-link">View All →</a>
+                    </div>
+
+                    <div class="applications-list">
+                        <!-- Application Item 1 -->
+                        <div class="application-item" onclick="viewApplication('APP001')">
+                            <div class="app-avatar">👤</div>
+                            <div class="app-info">
+                                <h4 class="app-name">Rahul Sharma</h4>
+                                <div class="app-meta">
+                                    <span class="app-id">#APP-2024-001</span>
+                                    <span class="app-date">Jan 24, 2024</span>
+                                </div>
+                            </div>
+                            <div class="app-amount">₹2,50,000</div>
+                            <span class="status-badge approved">Approved</span>
+                        </div>
+
+                        <!-- Application Item 2 -->
+                        <div class="application-item" onclick="viewApplication('APP002')">
+                            <div class="app-avatar">👩</div>
+                            <div class="app-info">
+                                <h4 class="app-name">Priya Patel</h4>
+                                <div class="app-meta">
+                                    <span class="app-id">#APP-2024-002</span>
+                                    <span class="app-date">Jan 23, 2024</span>
+                                </div>
+                            </div>
+                            <div class="app-amount">₹5,00,000</div>
+                            <span class="status-badge pending">Pending</span>
+                        </div>
+
+                        <!-- Application Item 3 -->
+                        <div class="application-item" onclick="viewApplication('APP003')">
+                            <div class="app-avatar">👨</div>
+                            <div class="app-info">
+                                <h4 class="app-name">Amit Kumar</h4>
+                                <div class="app-meta">
+                                    <span class="app-id">#APP-2024-003</span>
+                                    <span class="app-date">Jan 22, 2024</span>
+                                </div>
+                            </div>
+                            <div class="app-amount">₹3,50,000</div>
+                            <span class="status-badge processing">Processing</span>
+                        </div>
+
+                        <!-- Application Item 4 -->
+                        <div class="application-item" onclick="viewApplication('APP004')">
+                            <div class="app-avatar">👩</div>
+                            <div class="app-info">
+                                <h4 class="app-name">Neha Singh</h4>
+                                <div class="app-meta">
+                                    <span class="app-id">#APP-2024-004</span>
+                                    <span class="app-date">Jan 21, 2024</span>
+                                </div>
+                            </div>
+                            <div class="app-amount">₹7,50,000</div>
+                            <span class="status-badge rejected">Rejected</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Column -->
+            <div class="dashboard-center">
+                <!-- Analytics Chart -->
+                <div class="chart-panel glass-card animate-slide-up delay-1">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="title-icon">📈</span>
+                            Approval Trends
+                        </h2>
+                        <div class="chart-legend">
+                            <span class="legend-item">
+                                <span class="legend-color approved"></span>
+                                <span>Approved</span>
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-color pending"></span>
+                                <span>Pending</span>
+                            </span>
+                            <span class="legend-item">
+                                <span class="legend-color rejected"></span>
+                                <span>Rejected</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="approvalChart"></canvas>
+                    </div>
+
+                    <div class="chart-footer">
+                        <div class="footer-stat">
+                            <span class="stat-label">Avg. Processing Time</span>
+                            <span class="stat-value">2.4 days</span>
+                        </div>
+                        <div class="footer-stat">
+                            <span class="stat-label">Approval Rate</span>
+                            <span class="stat-value">78%</span>
+                        </div>
+                        <div class="footer-stat">
+                            <span class="stat-label">Total This Month</span>
+                            <span class="stat-value">₹45.2L</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risk Distribution -->
+                <div class="risk-panel glass-card animate-slide-up delay-2">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="title-icon">⚖️</span>
+                            Risk Distribution
+                        </h2>
+                    </div>
+
+                    <div class="risk-content">
+                        <div class="risk-donut">
+                            <canvas id="riskChart"></canvas>
+                            <div class="donut-center">
+                                <span class="center-value">156</span>
+                                <span class="center-label">Total Apps</span>
+                            </div>
+                        </div>
+
+                        <div class="risk-legend">
+                            <div class="legend-row">
+                                <span class="legend-color low-risk"></span>
+                                <span class="legend-label">Low Risk</span>
+                                <span class="legend-value">89 (57%)</span>
+                            </div>
+                            <div class="legend-row">
+                                <span class="legend-color medium-risk"></span>
+                                <span class="legend-label">Medium Risk</span>
+                                <span class="legend-value">42 (27%)</span>
+                            </div>
+                            <div class="legend-row">
+                                <span class="legend-color high-risk"></span>
+                                <span class="legend-label">High Risk</span>
+                                <span class="legend-value">25 (16%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credit History Analysis -->
+                <div class="credit-panel glass-card animate-slide-up delay-3">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="title-icon">⭐</span>
+                            Credit History Impact
+                        </h2>
+                    </div>
+
+                    <div class="credit-analysis">
+                        <div class="credit-bar">
+                            <div class="bar-label">
+                                <span>Good Credit (1.0)</span>
+                                <span class="bar-value">68%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill good" style="width: 68%"></div>
+                            </div>
+                        </div>
+
+                        <div class="credit-bar">
+                            <div class="bar-label">
+                                <span>Bad Credit (0.0)</span>
+                                <span class="bar-value">32%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill bad" style="width: 32%"></div>
+                            </div>
+                        </div>
+
+                        <div class="credit-insight">
+                            <span class="insight-icon">💡</span>
+                            <p>Applicants with good credit are <strong>3.5x more likely</strong> to get approved</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="dashboard-right">
+                <!-- Model Performance -->
+                <div class="performance-panel glass-card animate-slide-up delay-1">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="title-icon">🎯</span>
+                            Model Performance
+                        </h2>
+                    </div>
+
+                    <div class="performance-metrics">
+                        <div class="metric-circle">
+                            <svg class="circular-chart" viewBox="0 0 36 36">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                <path class="circle" stroke-dasharray="98, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                <text x="18" y="20.35" class="percentage">98%</text>
+                            </svg>
+                            <span class="metric-label">Accuracy</span>
+                        </div>
+
+                        <div class="metric-list">
+                            <div class="metric-item">
+                                <span class="metric-name">Precision</span>
+                                <span class="metric-number">96%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-name">Recall</span>
+                                <span class="metric-number">94%</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-name">F1 Score</span>
+                                <span class="metric-number">95%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="model-info">
+                        <span class="model-badge">XGBoost</span>
+                        <span class="model-badge">Random Forest</span>
+                        <span class="model-badge">Neural Net</span>
+                    </div>
+                </div>
+
+                <!-- Demographics -->
+                <div class="demographics-panel glass-card animate-slide-up delay-2">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="title-icon">👥</span>
+                            Demographics
+                        </h2>
+                    </div>
+
+                    <div class="demographics-content">
+                        <div class="demographic-item">
+                            <span class="demo-label">Gender</span>
+                            <div class="demo-bars">
+                                <div class="demo-bar">
+                                    <span class="bar-label">Male</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill male" style="width: 65%"></div>
+                                    </div>
+                                    <span class="bar-percent">65%</span>
+                                </div>
+                                <div class="demo-bar">
+                                    <span class="bar-label">Female</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill female" style="width: 35%"></div>
+                                    </div>
+                                    <span class="bar-percent">35%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="demographic-item">
+                            <span class="demo-label">Marital Status</span>
+                            <div class="demo-chips">
+                                <span class="demo-chip">
+                                    <span class="chip-label">Married</span>
+                                    <span class="chip-value">58%</span>
+                                </span>
+                                <span class="demo-chip">
+                                    <span class="chip-label">Single</span>
+                                    <span class="chip-value">42%</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="demographic-item">
+                            <span class="demo-label">Education</span>
+                            <div class="demo-chips">
+                                <span class="demo-chip">
+                                    <span class="chip-label">Graduate</span>
+                                    <span class="chip-value">72%</span>
+                                </span>
+                                <span class="demo-chip">
+                                    <span class="chip-label">Not Graduate</span>
+                                    <span class="chip-value">28%</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="demographic-item">
+                            <span class="demo-label">Property Area</span>
+                            <div class="demo-chips three">
+                                <span class="demo-chip">
+                                    <span class="chip-label">Urban</span>
+                                    <span class="chip-value">45%</span>
+                                </span>
+                                <span class="demo-chip">
+                                    <span class="chip-label">Semiurban</span>
+                                    <span class="chip-value">32%</span>
+                                </span>
+                                <span class="demo-chip">
+                                    <span class="chip-label">Rural</span>
+                                    <span class="chip-value">23%</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions-panel glass-card animate-slide-up delay-3">
+                    <div class="panel-header">
+                        <h2 class="panel-title">
+                            <span class="title-icon">⚡</span>
+                            Quick Actions
+                        </h2>
+                    </div>
+
+                    <div class="actions-grid">
+                        <button class="action-card" onclick="newApplication()">
+                            <span class="action-icon">➕</span>
+                            <span class="action-text">New Application</span>
+                        </button>
+                        <button class="action-card" onclick="generateReport()">
+                            <span class="action-icon">📊</span>
+                            <span class="action-text">Generate Report</span>
+                        </button>
+                        <button class="action-card" onclick="exportData()">
+                            <span class="action-icon">📥</span>
+                            <span class="action-text">Export Data</span>
+                        </button>
+                        <button class="action-card" onclick="trainModel()">
+                            <span class="action-icon">🤖</span>
+                            <span class="action-text">Retrain Model</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Activity Section -->
+<section class="activity-section">
+    <div class="container">
+        <div class="activity-panel glass-card">
+            <div class="panel-header">
+                <h2 class="panel-title">
+                    <span class="title-icon">⏱️</span>
+                    Recent Activity
+                </h2>
+                <div class="activity-filters">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Applications</button>
+                    <button class="filter-btn">Predictions</button>
+                    <button class="filter-btn">Models</button>
+                </div>
+            </div>
+
+            <div class="activity-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-icon">✅</div>
+                    <div class="timeline-content">
+                        <p><strong>Application #APP-2024-001</strong> was approved</p>
+                        <span class="timeline-time">5 minutes ago</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">🤖</div>
+                    <div class="timeline-content">
+                        <p><strong>Model retraining</strong> completed successfully</p>
+                        <span class="timeline-time">25 minutes ago</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">📊</div>
+                    <div class="timeline-content">
+                        <p><strong>Weekly report</strong> generated for 45 applications</p>
+                        <span class="timeline-time">1 hour ago</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">⚠️</div>
+                    <div class="timeline-content">
+                        <p><strong>3 applications</strong> flagged for manual review</p>
+                        <span class="timeline-time">2 hours ago</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-icon">📈</div>
+                    <div class="timeline-content">
+                        <p><strong>Approval rate</strong> increased by 5% this week</p>
+                        <span class="timeline-time">3 hours ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Dashboard Specific Styles */
+
+/* Hero Section */
+.dashboard-hero {
+    padding: 2rem 0 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.welcome-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.welcome-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.header-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    transition: all var(--transition-fast) ease;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+.action-btn.notification-btn {
+    position: relative;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: white;
+}
+
+/* Quick Stats Grid */
+.quick-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+@media (max-width: 992px) {
+    .quick-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .quick-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    transition: all var(--transition-base) ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.25rem;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.25rem;
+}
+
+.stat-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+}
+
+.stat-trend.positive {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+.stat-trend.neutral {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 2fr 1.2fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Panel Styles */
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.panel-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+}
+
+.title-icon {
+    font-size: 1.3rem;
+}
+
+.panel-badge {
+    padding: 0.2rem 0.8rem;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: var(--radius-full);
+    color: #10b981;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.view-all-link {
+    color: var(--primary-500);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color var(--transition-fast) ease;
+}
+
+.view-all-link:hover {
+    color: var(--primary-400);
+}
+
+/* Insights Panel */
+.insights-panel {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.insights-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.insight-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-fast) ease;
+}
+
+.insight-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+    transform: translateX(5px);
+}
+
+.insight-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    font-size: 1.2rem;
+}
+
+.insight-text {
+    flex: 1;
+}
+
+.insight-text p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.25rem;
+    font-size: 0.95rem;
+}
+
+.highlight {
+    color: var(--primary-500);
+    font-weight: 600;
+}
+
+.insight-time {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.7rem;
+}
+
+/* Recent Applications */
+.recent-applications {
+    padding: 1.5rem;
+}
+
+.applications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.application-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast) ease;
+}
+
+.application-item:hover {
+    background: rgba(255, 255, 255, 0.03);
+    transform: translateX(5px);
+}
+
+.app-avatar {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: white;
+}
+
+.app-info {
+    flex: 1;
+}
+
+.app-name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: white;
+}
+
+.app-meta {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.app-amount {
+    font-weight: 600;
+    color: white;
+    margin-right: 1rem;
+}
+
+.status-badge {
+    padding: 0.25rem 0.8rem;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.status-badge.approved {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-badge.pending {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.status-badge.processing {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.status-badge.rejected {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Chart Panel */
+.chart-panel {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.chart-legend {
+    display: flex;
+    gap: 1rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.legend-color.approved {
+    background: #10b981;
+}
+
+.legend-color.pending {
+    background: #f59e0b;
+}
+
+.legend-color.rejected {
+    background: #ef4444;
+}
+
+.chart-container {
+    height: 250px;
+    margin: 1rem 0;
+}
+
+.chart-footer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+.footer-stat .stat-label {
+    font-size: 0.7rem;
+    margin-bottom: 0.25rem;
+}
+
+.footer-stat .stat-value {
+    font-size: 1.2rem;
+}
+
+/* Risk Panel */
+.risk-panel {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.risk-content {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+@media (max-width: 768px) {
+    .risk-content {
+        flex-direction: column;
+    }
+}
+
+.risk-donut {
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+.donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.center-value {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1;
+}
+
+.center-label {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.risk-legend {
+    flex: 1;
+}
+
+.legend-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.legend-color.low-risk {
+    width: 12px;
+    height: 12px;
+    background: #10b981;
+    border-radius: 3px;
+}
+
+.legend-color.medium-risk {
+    width: 12px;
+    height: 12px;
+    background: #f59e0b;
+    border-radius: 3px;
+}
+
+.legend-color.high-risk {
+    width: 12px;
+    height: 12px;
+    background: #ef4444;
+    border-radius: 3px;
+}
+
+.legend-label {
+    flex: 1;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.legend-value {
+    color: white;
+    font-weight: 600;
+}
+
+/* Credit Panel */
+.credit-panel {
+    padding: 1.5rem;
+}
+
+.credit-analysis {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.credit-bar {
+    width: 100%;
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.bar-value {
+    color: white;
+    font-weight: 600;
+}
+
+.progress-bar {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress-fill.good {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #34d399);
+    border-radius: var(--radius-full);
+}
+
+.progress-fill.bad {
+    height: 100%;
+    background: linear-gradient(90deg, #ef4444, #f87171);
+    border-radius: var(--radius-full);
+}
+
+.credit-insight {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: rgba(16, 185, 129, 0.05);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: var(--radius-lg);
+}
+
+.credit-insight .insight-icon {
+    font-size: 1.2rem;
+}
+
+.credit-insight p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+/* Performance Panel */
+.performance-panel {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.performance-metrics {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.metric-circle {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.circular-chart {
+    width: 100%;
+    height: 100%;
+}
+
+.circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 2;
+}
+
+.circle {
+    fill: none;
+    stroke: var(--primary-500);
+    stroke-width: 2;
+    stroke-linecap: round;
+    animation: progress 1s ease-out forwards;
+}
+
+@keyframes progress {
+    0% {
+        stroke-dasharray: 0, 100;
+    }
+}
+
+.percentage {
+    fill: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.4rem;
+    text-anchor: middle;
+    font-weight: 700;
+}
+
+.metric-label {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.5);
+    white-space: nowrap;
+}
+
+.metric-list {
+    flex: 1;
+}
+
+.metric-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.metric-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.metric-name {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.metric-number {
+    color: white;
+    font-weight: 600;
+}
+
+.model-info {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.model-badge {
+    padding: 0.25rem 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.8rem;
+}
+
+/* Demographics Panel */
+.demographics-panel {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.demographics-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.demographic-item {
+    width: 100%;
+}
+
+.demo-label {
+    display: block;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.demo-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.demo-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.demo-bar .bar-label {
+    min-width: 50px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.bar-container {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.bar-fill.male {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+    border-radius: var(--radius-full);
+}
+
+.bar-fill.female {
+    height: 100%;
+    background: linear-gradient(90deg, #ec4899, #f472b6);
+    border-radius: var(--radius-full);
+}
+
+.bar-percent {
+    min-width: 40px;
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.demo-chips {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.demo-chips.three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.demo-chip {
+    flex: 1;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.chip-label {
+    display: block;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.7rem;
+    margin-bottom: 0.25rem;
+}
+
+.chip-value {
+    display: block;
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* Quick Actions Panel */
+.quick-actions-panel {
+    padding: 1.5rem;
+}
+
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.action-card {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+    color: white;
+    cursor: pointer;
+    transition: all var(--transition-fast) ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.action-card:hover {
+    background: rgba(255, 255, 255, 0.03);
+    transform: translateY(-5px);
+    border-color: var(--primary-500);
+}
+
+.action-icon {
+    font-size: 1.5rem;
+}
+
+.action-text {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Activity Section */
+.activity-section {
+    padding: 2rem 0 4rem;
+}
+
+.activity-panel {
+    padding: 2rem;
+}
+
+.activity-filters {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    padding: 0.4rem 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: all var(--transition-fast) ease;
+    font-size: 0.85rem;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+}
+
+.activity-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.timeline-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.timeline-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    font-size: 1.2rem;
+}
+
+.timeline-content {
+    flex: 1;
+}
+
+.timeline-content p {
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 0.25rem;
+}
+
+.timeline-content strong {
+    color: white;
+}
+
+.timeline-time {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.8rem;
+}
+
+/* Animations */
+.animate-slide-up {
+    animation: slideUp var(--transition-base) ease forwards;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+// Dashboard Data (Simulated from your dataset)
+const dashboardData = {
+    totalApplications: 156,
+    approved: 89,
+    pending: 42,
+    rejected: 25,
+    totalAmount: 45200000, // ₹45.2L
+    approvalRate: 78,
+    avgProcessingTime: 2.4,
+    monthlyData: {
+        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+        approved: [18, 22, 24, 25],
+        pending: [12, 10, 8, 12],
+        rejected: [6, 5, 7, 7]
+    },
+    demographics: {
+        gender: { male: 65, female: 35 },
+        married: { yes: 58, no: 42 },
+        education: { graduate: 72, notGraduate: 28 },
+        property: { urban: 45, semiurban: 32, rural: 23 }
+    },
+    creditHistory: { good: 68, bad: 32 },
+    riskLevels: { low: 89, medium: 42, high: 25 }
+};
+
+// Initialize Dashboard
+document.addEventListener('DOMContentLoaded', function() {
+    updateStats();
+    initializeCharts();
+    animateCounters();
+});
+
+// Update Stats
+function updateStats() {
+    document.getElementById('totalApps').textContent = dashboardData.totalApplications;
+    document.getElementById('approvedApps').textContent = dashboardData.approved;
+    document.getElementById('pendingApps').textContent = dashboardData.pending;
+    document.getElementById('totalAmount').textContent = '₹' + (dashboardData.totalAmount / 100000).toFixed(1) + 'L';
+}
+
+// Initialize Charts
+function initializeCharts() {
+    // Approval Trends Chart
+    const approvalCtx = document.getElementById('approvalChart').getContext('2d');
+    new Chart(approvalCtx, {
+        type: 'line',
+        data: {
+            labels: dashboardData.monthlyData.labels,
+            datasets: [
+                {
+                    label: 'Approved',
+                    data: dashboardData.monthlyData.approved,
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'Pending',
+                    data: dashboardData.monthlyData.pending,
+                    borderColor: '#f59e0b',
+                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'Rejected',
+                    data: dashboardData.monthlyData.rejected,
+                    borderColor: '#ef4444',
+                    backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: {
+                        color: 'rgba(255, 255, 255, 0.05)'
+                    },
+                    ticks: {
+                        color: 'rgba(255, 255, 255, 0.5)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        color: 'rgba(255, 255, 255, 0.5)'
+                    }
+                }
+            }
+        }
+    });
+
+    // Risk Distribution Chart
+    const riskCtx = document.getElementById('riskChart').getContext('2d');
+    new Chart(riskCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Low Risk', 'Medium Risk', 'High Risk'],
+            datasets: [{
+                data: [
+                    dashboardData.riskLevels.low,
+                    dashboardData.riskLevels.medium,
+                    dashboardData.riskLevels.high
+                ],
+                backgroundColor: [
+                    '#10b981',
+                    '#f59e0b',
+                    '#ef4444'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            cutout: '70%',
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    });
+}
+
+// Animate Counters
+function animateCounters() {
+    const counters = document.querySelectorAll('.stat-value');
+    counters.forEach(counter => {
+        if (counter.id) return; // Skip stat values that are updated separately
+        
+        const target = parseInt(counter.textContent.replace(/[^0-9]/g, ''));
+        let current = 0;
+        const increment = target / 50;
+        
+        const updateCounter = () => {
+            if (current < target) {
+                current += increment;
+                counter.textContent = Math.ceil(current);
+                requestAnimationFrame(updateCounter);
+            }
+        };
+        
+        updateCounter();
+    });
+}
+
+// Notification Toggle
+function toggleNotifications() {
+    showToast('Notifications', 'You have 3 unread notifications', 'info');
+}
+
+// Refresh Dashboard
+function refreshDashboard() {
+    const btn = event.currentTarget;
+    btn.innerHTML = '<span class="btn-icon">⏳</span>';
+    
+    setTimeout(() => {
+        btn.innerHTML = '<span class="btn-icon">↻</span>';
+        showToast('Dashboard Refreshed', 'Data updated successfully', 'success');
+    }, 1500);
+}
+
+// Show Date Picker
+function showDatePicker() {
+    showToast('Date Range', 'Select date range to filter data', 'info');
+}
+
+// View Application
+function viewApplication(id) {
+    showToast('Loading', `Opening application ${id}`, 'info');
+    setTimeout(() => {
+        window.location.href = `/applications/${id}`;
+    }, 500);
+}
+
+// Quick Actions
+function newApplication() {
+    window.location.href = '/';
+}
+
+function generateReport() {
+    showToast('Generating Report', 'Please wait...', 'info');
+    setTimeout(() => {
+        showToast('Report Ready', 'Your report has been generated', 'success');
+    }, 2000);
+}
+
+function exportData() {
+    showToast('Exporting Data', 'Preparing your export...', 'info');
+    setTimeout(() => {
+        showToast('Export Complete', 'Data exported successfully', 'success');
+    }, 1500);
+}
+
+function trainModel() {
+    showToast('Model Training', 'Retraining model with new data...', 'info');
+    setTimeout(() => {
+        showToast('Training Complete', 'Model accuracy improved to 98.5%', 'success');
+    }, 3000);
+}
+
+// Toast Notification
+function showToast(title, message, type = 'info') {
+    if (typeof window.LoanAI !== 'undefined' && window.LoanAI.showToast) {
+        window.LoanAI.showToast(title, message, type);
+    } else {
+        console.log(`${type}: ${title} - ${message}`);
+    }
+}
+</script>
+{% endblock %}

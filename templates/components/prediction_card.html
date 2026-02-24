@@ -1,0 +1,498 @@
+<div class="glass-card main-card" id="mainCard">
+    {% if prediction %}
+    <!-- Result Display -->
+    <div class="result-container animate-slide-up">
+        <div class="result-header">
+            <div class="result-title-wrapper">
+                <h3 class="result-title">Analysis Complete</h3>
+                <div class="result-timestamp">
+                    <span class="timestamp-icon">🕒</span>
+                    <span id="current-time"></span>
+                </div>
+            </div>
+            <div class="result-badge-wrapper">
+                <span class="result-badge {% if prediction.status == 'Approved' %}approved{% else %}rejected{% endif %}">
+                    <span class="badge-icon">{% if prediction.status == 'Approved' %}✓{% else %}✗{% endif %}</span>
+                    {{ prediction.status }}
+                </span>
+            </div>
+        </div>
+
+        <div class="result-grid">
+            <!-- Probability Card -->
+            <div class="result-card glass-card">
+                <div class="result-card-header">
+                    <span class="card-icon">📊</span>
+                    <h4>Approval Probability</h4>
+                </div>
+                <div class="probability-display">
+                    <div class="probability-circle">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#eee" stroke-width="2"/>
+                            <path class="circle" stroke-dasharray="{{ prediction.approval_probability }}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="url(#gradient)" stroke-width="2"/>
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#6366f1"/>
+                                    <stop offset="100%" stop-color="#8b5cf6"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="probability-text">
+                            <span class="probability-value">{{ "%.1f"|format(prediction.approval_probability) }}%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Metrics Card -->
+            <div class="result-card glass-card">
+                <div class="result-card-header">
+                    <span class="card-icon">📈</span>
+                    <h4>Key Metrics</h4>
+                </div>
+                <div class="metrics-list">
+                    <div class="metric-item">
+                        <span class="metric-label">Loan Amount</span>
+                        <span class="metric-value">₹{{ "{:,.0f}".format(form_data.LoanAmount * 1000) }}</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Term</span>
+                        <span class="metric-value">{{ form_data.Loan_Amount_Term }} days</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Credit History</span>
+                        <span class="metric-value {% if form_data.Credit_History == 1.0 %}positive{% else %}negative{% endif %}">
+                            {% if form_data.Credit_History == 1.0 %}Good{% else %}Needs Improvement{% endif %}
+                        </span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Total Income</span>
+                        <span class="metric-value">₹{{ "{:,.0f}".format(form_data.ApplicantIncome + form_data.CoapplicantIncome) }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations Card -->
+            <div class="result-card glass-card">
+                <div class="result-card-header">
+                    <span class="card-icon">💡</span>
+                    <h4>Recommendations</h4>
+                </div>
+                <div class="recommendations-list">
+                    {% if prediction.status == 'Approved' %}
+                    <div class="recommendation-item success">
+                        <span class="rec-icon">✅</span>
+                        <div class="rec-content">
+                            <strong>Strong Application</strong>
+                            <p>Your application has strong approval potential</p>
+                        </div>
+                    </div>
+                    <div class="recommendation-item info">
+                        <span class="rec-icon">📝</span>
+                        <div class="rec-content">
+                            <strong>Documentation</strong>
+                            <p>Prepare required documents for faster processing</p>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="recommendation-item warning">
+                        <span class="rec-icon">⚠️</span>
+                        <div class="rec-content">
+                            <strong>Credit Score</strong>
+                            <p>Work on improving your credit score</p>
+                        </div>
+                    </div>
+                    <div class="recommendation-item warning">
+                        <span class="rec-icon">💰</span>
+                        <div class="rec-content">
+                            <strong>Income</strong>
+                            <p>Consider adding a co-applicant</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="result-actions">
+            <button class="action-button primary" onclick="downloadReport()">
+                <span class="action-icon">📥</span> Download Report
+            </button>
+            <button class="action-button secondary" onclick="shareResult()">
+                <span class="action-icon">📤</span> Share Results
+            </button>
+            <button class="action-button tertiary" onclick="resetForm()">
+                <span class="action-icon">🔄</span> New Application
+            </button>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Application Form -->
+    <form id="predictionForm" action="/predict" method="post" class="premium-form">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="Gender"><span class="field-icon">👤</span> Gender</label>
+                <select name="Gender" id="Gender" class="premium-select" required>
+                    <option value="" disabled {% if not form_data %}selected{% endif %}>Select gender</option>
+                    <option value="Male" {% if form_data and form_data.Gender == 'Male' %}selected{% endif %}>Male</option>
+                    <option value="Female" {% if form_data and form_data.Gender == 'Female' %}selected{% endif %}>Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Married"><span class="field-icon">💍</span> Marital Status</label>
+                <select name="Married" id="Married" class="premium-select" required>
+                    <option value="" disabled {% if not form_data %}selected{% endif %}>Select status</option>
+                    <option value="Yes" {% if form_data and form_data.Married == 'Yes' %}selected{% endif %}>Married</option>
+                    <option value="No" {% if form_data and form_data.Married == 'No' %}selected{% endif %}>Unmarried</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Dependents"><span class="field-icon">👨‍👩‍👧</span> Dependents</label>
+                <input type="number" name="Dependents" id="Dependents" min="0" max="5" class="premium-input" value="{{ form_data.Dependents if form_data else 0 }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Education"><span class="field-icon">🎓</span> Education</label>
+                <select name="Education" id="Education" class="premium-select" required>
+                    <option value="" disabled {% if not form_data %}selected{% endif %}>Select education</option>
+                    <option value="Graduate" {% if form_data and form_data.Education == 'Graduate' %}selected{% endif %}>Graduate</option>
+                    <option value="Not Graduate" {% if form_data and form_data.Education == 'Not Graduate' %}selected{% endif %}>Not Graduate</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Self_Employed"><span class="field-icon">💼</span> Self Employed</label>
+                <select name="Self_Employed" id="Self_Employed" class="premium-select" required>
+                    <option value="" disabled {% if not form_data %}selected{% endif %}>Select</option>
+                    <option value="Yes" {% if form_data and form_data.Self_Employed == 'Yes' %}selected{% endif %}>Yes</option>
+                    <option value="No" {% if form_data and form_data.Self_Employed == 'No' %}selected{% endif %}>No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="ApplicantIncome"><span class="field-icon">💰</span> Applicant Income (₹)</label>
+                <input type="number" name="ApplicantIncome" id="ApplicantIncome" min="0" class="premium-input" value="{{ form_data.ApplicantIncome if form_data else 0 }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="CoapplicantIncome"><span class="field-icon">👥</span> Co-applicant Income (₹)</label>
+                <input type="number" name="CoapplicantIncome" id="CoapplicantIncome" min="0" class="premium-input" value="{{ form_data.CoapplicantIncome if form_data else 0 }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="LoanAmount"><span class="field-icon">🏦</span> Loan Amount (₹ in thousands)</label>
+                <input type="number" name="LoanAmount" id="LoanAmount" min="0" class="premium-input" value="{{ form_data.LoanAmount if form_data else 0 }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Loan_Amount_Term"><span class="field-icon">📅</span> Loan Term (days)</label>
+                <input type="number" name="Loan_Amount_Term" id="Loan_Amount_Term" min="0" class="premium-input" value="{{ form_data.Loan_Amount_Term if form_data else 360 }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Credit_History"><span class="field-icon">⭐</span> Credit History</label>
+                <select name="Credit_History" id="Credit_History" class="premium-select" required>
+                    <option value="" disabled {% if not form_data %}selected{% endif %}>Select</option>
+                    <option value="1.0" {% if form_data and form_data.Credit_History == 1.0 %}selected{% endif %}>Good (1.0)</option>
+                    <option value="0.0" {% if form_data and form_data.Credit_History == 0.0 %}selected{% endif %}>Bad (0.0)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Property_Area"><span class="field-icon">🏠</span> Property Area</label>
+                <select name="Property_Area" id="Property_Area" class="premium-select" required>
+                    <option value="" disabled {% if not form_data %}selected{% endif %}>Select area</option>
+                    <option value="Urban" {% if form_data and form_data.Property_Area == 'Urban' %}selected{% endif %}>Urban</option>
+                    <option value="Semiurban" {% if form_data and form_data.Property_Area == 'Semiurban' %}selected{% endif %}>Semi-Urban</option>
+                    <option value="Rural" {% if form_data and form_data.Property_Area == 'Rural' %}selected{% endif %}>Rural</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="premium-button submit-button">
+                <span class="button-text">Predict Eligibility</span>
+                <span class="button-icon">🔮</span>
+            </button>
+        </div>
+    </form>
+
+    <!-- Trust Badges -->
+    <div class="trust-badges">
+        <div class="trust-badge"><span class="badge-icon">🔒</span> 256-bit SSL Encrypted</div>
+        <div class="trust-badge"><span class="badge-icon">🏦</span> RBI Compliant</div>
+        <div class="trust-badge"><span class="badge-icon">⭐</span> 4.9/5 User Rating</div>
+        <div class="trust-badge"><span class="badge-icon">⚡</span> Instant Processing</div>
+    </div>
+
+    {% if error %}
+    <div class="error-message">
+        <span class="error-icon">⚠️</span>
+        <div class="error-content">
+            <h4>Error Occurred</h4>
+            <p>{{ error }}</p>
+        </div>
+        <button class="error-close" onclick="this.parentElement.remove()">×</button>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.main-card { padding: 2rem; margin-bottom: 2rem; }
+
+/* Result Styles */
+.result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.result-title { font-size: 1.5rem; font-weight: 600; }
+
+.result-badge {
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.result-badge.approved { background: rgba(34, 197, 94, 0.2); color: var(--success-500); }
+.result-badge.rejected { background: rgba(239, 68, 68, 0.2); color: var(--danger-500); }
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.result-card {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.result-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.card-icon { font-size: 1.5rem; }
+
+/* Probability Circle */
+.probability-display {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.probability-circle {
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+.circular-chart {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.circle-bg { stroke: rgba(255, 255, 255, 0.1); }
+.circle {
+    stroke-linecap: round;
+    animation: progress 1s ease-out forwards;
+}
+
+.probability-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.probability-value {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Metrics List */
+.metrics-list { display: flex; flex-direction: column; gap: 1rem; }
+.metric-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.metric-label { color: rgba(255, 255, 255, 0.6); }
+.metric-value { font-weight: 600; }
+.metric-value.positive { color: var(--success-500); }
+.metric-value.negative { color: var(--danger-500); }
+
+/* Recommendations */
+.recommendations-list { display: flex; flex-direction: column; gap: 1rem; }
+.recommendation-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+}
+.recommendation-item.success { background: rgba(34, 197, 94, 0.1); }
+.recommendation-item.warning { background: rgba(245, 158, 11, 0.1); }
+.recommendation-item.info { background: rgba(99, 102, 241, 0.1); }
+
+.rec-icon { font-size: 1.2rem; }
+.rec-content { flex: 1; }
+.rec-content strong { display: block; margin-bottom: 0.25rem; }
+.rec-content p { color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; }
+
+/* Result Actions */
+.result-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.action-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-base) ease;
+}
+
+.action-button.primary { background: var(--gradient-primary); color: white; }
+.action-button.secondary { background: rgba(255, 255, 255, 0.1); color: white; }
+.action-button.tertiary { background: transparent; border: 1px solid rgba(255, 255, 255, 0.1); color: white; }
+.action-button:hover { transform: translateY(-2px); box-shadow: var(--shadow-glow); }
+
+/* Form Styles */
+.premium-form { margin-top: 2rem; }
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-group label { display: flex; align-items: center; gap: 0.5rem; color: rgba(255, 255, 255, 0.7); }
+
+.premium-select, .premium-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    color: white;
+    font-size: 1rem;
+    transition: all var(--transition-base) ease;
+}
+
+.premium-select:focus, .premium-input:focus {
+    outline: none;
+    border-color: var(--primary-500);
+    box-shadow: var(--shadow-glow);
+}
+
+.form-actions { text-align: center; }
+
+.premium-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--radius-full);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-base) ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.premium-button:hover { transform: translateY(-2px); box-shadow: var(--shadow-glow); }
+
+/* Trust Badges */
+.trust-badges {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-full);
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.badge-icon { font-size: 1rem; }
+
+/* Error Message */
+.error-message {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: var(--radius-lg);
+    margin-top: 2rem;
+}
+
+.error-icon { font-size: 1.5rem; }
+.error-content { flex: 1; }
+.error-content h4 { color: var(--danger-500); margin-bottom: 0.25rem; }
+.error-content p { color: rgba(255, 255, 255, 0.7); }
+.error-close { background: none; border: none; color: rgba(255, 255, 255, 0.5); cursor: pointer; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .result-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .trust-badges { gap: 1rem; }
+    .trust-badge { width: 100%; justify-content: center; }
+}
+
+@keyframes progress {
+    0% { stroke-dasharray: 0, 100; }
+}
+</style>
+
+<script>
+function updateTimestamp() {
+    const timeElement = document.getElementById('current-time');
+    if (timeElement) {
+        timeElement.textContent = new Date().toLocaleTimeString();
+    }
+}
+
+setInterval(updateTimestamp, 1000);
+</script>

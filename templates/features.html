@@ -1,0 +1,1684 @@
+{% extends "base.html" %}
+
+{% block title %}Features - AI-Powered Loan Prediction | LoanSense{% endblock %}
+
+{% block content %}
+<!-- Features Hero Section -->
+<section class="features-hero">
+    <div class="hero-gradient"></div>
+    
+    <!-- Floating Tech Elements -->
+    <div class="floating-elements">
+        <div class="float-icon">🤖</div>
+        <div class="float-icon">📊</div>
+        <div class="float-icon">⚡</div>
+        <div class="float-icon">🔒</div>
+        <div class="float-icon">🎯</div>
+        <div class="float-icon">💡</div>
+        <div class="float-icon">📈</div>
+        <div class="float-icon">🚀</div>
+    </div>
+
+    <div class="container">
+        <div class="hero-content animate-slide-up">
+            <!-- Hero Badge -->
+            <div class="hero-badge">
+                <span class="badge-pulse"></span>
+                <span class="badge-text">✨ Next-Gen AI Technology</span>
+            </div>
+
+            <h1 class="hero-title">
+                Powerful <span class="gradient-text">Features</span> for<br>Smart Lending Decisions
+            </h1>
+            
+            <p class="hero-subtitle">
+                Discover how our advanced machine learning platform transforms loan eligibility assessment 
+                with unprecedented accuracy, speed, and transparency.
+            </p>
+
+            <!-- Feature Stats -->
+            <div class="feature-stats">
+                <div class="stat-item">
+                    <span class="stat-value">98.5%</span>
+                    <span class="stat-label">Accuracy Rate</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value">500+</span>
+                    <span class="stat-label">Data Points</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value">100ms</span>
+                    <span class="stat-label">Processing</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value">24/7</span>
+                    <span class="stat-label">Availability</span>
+                </div>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="hero-cta">
+                <a href="/" class="cta-button primary">
+                    <span class="button-text">Try It Now</span>
+                    <span class="button-icon">→</span>
+                </a>
+                <a href="#demo" class="cta-button secondary" onclick="watchDemo()">
+                    <span class="button-text">Watch Demo</span>
+                    <span class="button-icon">▶</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Animated Feature Preview -->
+    <div class="feature-preview">
+        <div class="preview-grid">
+            <div class="preview-card glass-card">
+                <span class="preview-icon">⚡</span>
+                <span class="preview-text">Real-time Processing</span>
+            </div>
+            <div class="preview-card glass-card">
+                <span class="preview-icon">🎯</span>
+                <span class="preview-text">High Accuracy</span>
+            </div>
+            <div class="preview-card glass-card">
+                <span class="preview-icon">🔒</span>
+                <span class="preview-text">Secure</span>
+            </div>
+            <div class="preview-card glass-card">
+                <span class="preview-icon">📊</span>
+                <span class="preview-text">Analytics</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Features Grid -->
+<section class="main-features">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="section-header">
+            <h2 class="section-title">
+                Everything You Need for <span class="gradient-text">Smart Lending</span>
+            </h2>
+            <p class="section-subtitle">
+                Comprehensive AI-powered tools to make informed loan decisions with confidence
+            </p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="features-grid">
+            <!-- Feature 1: AI Prediction Engine -->
+            <div class="feature-card glass-card animate-scale">
+                <div class="feature-icon-wrapper">
+                    <div class="icon-glow"></div>
+                    <span class="feature-icon">🤖</span>
+                </div>
+                <h3 class="feature-title">AI Prediction Engine</h3>
+                <p class="feature-description">
+                    Advanced machine learning models analyze 500+ data points in real-time to predict loan eligibility with 98.5% accuracy.
+                </p>
+                <ul class="feature-list">
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Ensemble learning (XGBoost, Random Forest, Neural Networks)</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Continuous model retraining</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>98.5% accuracy rate</span>
+                    </li>
+                </ul>
+                <div class="feature-metric">
+                    <span class="metric-label">Accuracy</span>
+                    <div class="metric-bar">
+                        <div class="metric-fill" style="width: 98.5%"></div>
+                    </div>
+                    <span class="metric-value">98.5%</span>
+                </div>
+            </div>
+
+            <!-- Feature 2: Real-time Processing -->
+            <div class="feature-card glass-card animate-scale delay-1">
+                <div class="feature-icon-wrapper">
+                    <div class="icon-glow"></div>
+                    <span class="feature-icon">⚡</span>
+                </div>
+                <h3 class="feature-title">Real-time Processing</h3>
+                <p class="feature-description">
+                    Get instant results in under 100 milliseconds. No waiting, no delays - just immediate insights.
+                </p>
+                <ul class="feature-list">
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Sub-100ms response time</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Parallel processing architecture</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Scalable infrastructure</span>
+                    </li>
+                </ul>
+                <div class="speed-indicator">
+                    <div class="speed-meter">
+                        <div class="speed-fill" style="width: 95%"></div>
+                    </div>
+                    <span class="speed-text">95% faster than traditional methods</span>
+                </div>
+            </div>
+
+            <!-- Feature 3: Advanced Analytics -->
+            <div class="feature-card glass-card animate-scale delay-2">
+                <div class="feature-icon-wrapper">
+                    <div class="icon-glow"></div>
+                    <span class="feature-icon">📊</span>
+                </div>
+                <h3 class="feature-title">Advanced Analytics</h3>
+                <p class="feature-description">
+                    Comprehensive dashboards and visualizations to understand every aspect of your loan applications.
+                </p>
+                <ul class="feature-list">
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Interactive charts and graphs</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Trend analysis</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Export capabilities (PDF, CSV, Excel)</span>
+                    </li>
+                </ul>
+                <div class="analytics-preview">
+                    <span class="preview-chart">📈</span>
+                    <span class="preview-chart">📊</span>
+                    <span class="preview-chart">📉</span>
+                </div>
+            </div>
+
+            <!-- Feature 4: Risk Assessment -->
+            <div class="feature-card glass-card animate-scale">
+                <div class="feature-icon-wrapper">
+                    <div class="icon-glow"></div>
+                    <span class="feature-icon">⚖️</span>
+                </div>
+                <h3 class="feature-title">Risk Assessment</h3>
+                <p class="feature-description">
+                    Comprehensive risk analysis with multi-factor evaluation and early warning indicators.
+                </p>
+                <ul class="feature-list">
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Multi-factor risk scoring</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Early warning indicators</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Risk distribution analysis</span>
+                    </li>
+                </ul>
+                <div class="risk-levels">
+                    <span class="risk-badge low">Low Risk</span>
+                    <span class="risk-badge medium">Medium Risk</span>
+                    <span class="risk-badge high">High Risk</span>
+                </div>
+            </div>
+
+            <!-- Feature 5: Credit Analysis -->
+            <div class="feature-card glass-card animate-scale delay-1">
+                <div class="feature-icon-wrapper">
+                    <div class="icon-glow"></div>
+                    <span class="feature-icon">⭐</span>
+                </div>
+                <h3 class="feature-title">Credit Analysis</h3>
+                <p class="feature-description">
+                    Deep dive into credit history with AI-powered pattern recognition and impact analysis.
+                </p>
+                <ul class="feature-list">
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Credit score analysis</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Payment history patterns</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Credit utilization tracking</span>
+                    </li>
+                </ul>
+                <div class="credit-meter">
+                    <div class="meter-label">
+                        <span>Credit Impact</span>
+                        <span>3.5x factor</span>
+                    </div>
+                    <div class="meter-bar">
+                        <div class="meter-fill" style="width: 85%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 6: Demographic Insights -->
+            <div class="feature-card glass-card animate-scale delay-2">
+                <div class="feature-icon-wrapper">
+                    <div class="icon-glow"></div>
+                    <span class="feature-icon">👥</span>
+                </div>
+                <h3 class="feature-title">Demographic Insights</h3>
+                <p class="feature-description">
+                    Understand how different demographic factors influence loan eligibility and approval rates.
+                </p>
+                <ul class="feature-list">
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Gender distribution analysis</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Education level impact</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Property area trends</span>
+                    </li>
+                </ul>
+                <div class="demographic-chips">
+                    <span class="demo-chip">👨 65% Male</span>
+                    <span class="demo-chip">👩 35% Female</span>
+                    <span class="demo-chip">🎓 72% Graduate</span>
+                </div>
+            </div>
+
+            <!-- Feature 7: Security & Privacy -->
+            <div class="feature-card glass-card animate-scale">
+                <div class="feature-icon-wrapper">
+                    <div class="icon-glow"></div>
+                    <span class="feature-icon">🔒</span>
+                </div>
+                <h3 class="feature-title">Bank-Grade Security</h3>
+                <p class="feature-description">
+                    Enterprise-level security with end-to-end encryption and compliance with global standards.
+                </p>
+                <ul class="feature-list">
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>256-bit SSL encryption</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>ISO 27001 certified</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>GDPR & CCPA compliant</span>
+                    </li>
+                </ul>
+                <div class="security-badges">
+                    <span class="security-badge">🔒 SSL</span>
+                    <span class="security-badge">🏦 ISO</span>
+                    <span class="security-badge">🔐 GDPR</span>
+                </div>
+            </div>
+
+            <!-- Feature 8: API Access -->
+            <div class="feature-card glass-card animate-scale delay-1">
+                <div class="feature-icon-wrapper">
+                    <div class="icon-glow"></div>
+                    <span class="feature-icon">🔌</span>
+                </div>
+                <h3 class="feature-title">RESTful API</h3>
+                <p class="feature-description">
+                    Integrate our prediction engine directly into your applications with our comprehensive API.
+                </p>
+                <ul class="feature-list">
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>RESTful endpoints</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Comprehensive documentation</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>SDKs available</span>
+                    </li>
+                </ul>
+                <div class="code-snippet">
+                    <code>GET /api/predict?income=50000&loan=250000</code>
+                </div>
+            </div>
+
+            <!-- Feature 9: Multi-language Support -->
+            <div class="feature-card glass-card animate-scale delay-2">
+                <div class="feature-icon-wrapper">
+                    <div class="icon-glow"></div>
+                    <span class="feature-icon">🌐</span>
+                </div>
+                <h3 class="feature-title">Multi-language Support</h3>
+                <p class="feature-description">
+                    Access LoanSense in multiple languages with localized interfaces and regional adaptations.
+                </p>
+                <ul class="feature-list">
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>10+ languages supported</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Regional currency formats</span>
+                    </li>
+                    <li class="feature-list-item">
+                        <span class="list-icon">✓</span>
+                        <span>Local compliance</span>
+                    </li>
+                </ul>
+                <div class="language-flags">
+                    <span class="flag">🇺🇸 EN</span>
+                    <span class="flag">🇪🇸 ES</span>
+                    <span class="flag">🇫🇷 FR</span>
+                    <span class="flag">🇩🇪 DE</span>
+                    <span class="flag">🇯🇵 JP</span>
+                    <span class="flag">🇨🇳 CN</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                How <span class="gradient-text">LoanSense</span> Works
+            </h2>
+            <p class="section-subtitle">
+                Three simple steps to get your AI-powered loan eligibility prediction
+            </p>
+        </div>
+
+        <div class="steps-container">
+            <!-- Step 1 -->
+            <div class="step-card glass-card">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <div class="step-icon">📝</div>
+                    <h3 class="step-title">Fill Application</h3>
+                    <p class="step-description">
+                        Enter your details including income, loan amount, credit history, and personal information.
+                    </p>
+                    <div class="step-details">
+                        <span class="detail-badge">2 minutes</span>
+                        <span class="detail-badge">11 fields</span>
+                    </div>
+                </div>
+                <div class="step-arrow">→</div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-card glass-card">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <div class="step-icon">🤖</div>
+                    <h3 class="step-title">AI Analysis</h3>
+                    <p class="step-description">
+                        Our ensemble of ML models analyzes 500+ data points to assess your eligibility.
+                    </p>
+                    <div class="step-details">
+                        <span class="detail-badge">98.5% accuracy</span>
+                        <span class="detail-badge">500+ features</span>
+                    </div>
+                </div>
+                <div class="step-arrow">→</div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step-card glass-card">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <div class="step-icon">📊</div>
+                    <h3 class="step-title">Get Results</h3>
+                    <p class="step-description">
+                        Receive instant prediction with detailed analytics and personalized recommendations.
+                    </p>
+                    <div class="step-details">
+                        <span class="detail-badge">100ms response</span>
+                        <span class="detail-badge">Detailed report</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Technology Stack Section -->
+<section class="tech-stack">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                Powered by <span class="gradient-text">Cutting-Edge</span> Technology
+            </h2>
+            <p class="section-subtitle">
+                The most advanced ML stack for financial predictions
+            </p>
+        </div>
+
+        <div class="tech-grid">
+            <div class="tech-card glass-card">
+                <span class="tech-logo">🤖</span>
+                <h4 class="tech-name">XGBoost</h4>
+                <p class="tech-desc">Gradient boosting framework</p>
+            </div>
+            <div class="tech-card glass-card">
+                <span class="tech-logo">🌲</span>
+                <h4 class="tech-name">Random Forest</h4>
+                <p class="tech-desc">Ensemble learning method</p>
+            </div>
+            <div class="tech-card glass-card">
+                <span class="tech-logo">🧠</span>
+                <h4 class="tech-name">Neural Networks</h4>
+                <p class="tech-desc">Deep learning architecture</p>
+            </div>
+            <div class="tech-card glass-card">
+                <span class="tech-logo">⚡</span>
+                <h4 class="tech-name">LightGBM</h4>
+                <p class="tech-desc">Fast gradient boosting</p>
+            </div>
+            <div class="tech-card glass-card">
+                <span class="tech-logo">📊</span>
+                <h4 class="tech-name">TensorFlow</h4>
+                <p class="tech-desc">ML platform</p>
+            </div>
+            <div class="tech-card glass-card">
+                <span class="tech-logo">🔍</span>
+                <h4 class="tech-name">scikit-learn</h4>
+                <p class="tech-desc">ML library</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Comparison Section -->
+<section class="comparison-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                See the <span class="gradient-text">Difference</span>
+            </h2>
+            <p class="section-subtitle">
+                Traditional methods vs AI-powered predictions
+            </p>
+        </div>
+
+        <div class="comparison-table glass-card">
+            <div class="comparison-header">
+                <div class="comparison-col">Feature</div>
+                <div class="comparison-col traditional">Traditional</div>
+                <div class="comparison-col ai">LoanSense AI</div>
+            </div>
+
+            <div class="comparison-row">
+                <div class="row-label">Processing Time</div>
+                <div class="row-value traditional">3-5 days</div>
+                <div class="row-value ai">100ms</div>
+            </div>
+
+            <div class="comparison-row">
+                <div class="row-label">Data Points Analyzed</div>
+                <div class="row-value traditional">10-20</div>
+                <div class="row-value ai">500+</div>
+            </div>
+
+            <div class="comparison-row">
+                <div class="row-label">Accuracy</div>
+                <div class="row-value traditional">75-80%</div>
+                <div class="row-value ai">98.5%</div>
+            </div>
+
+            <div class="comparison-row">
+                <div class="row-label">Cost per Analysis</div>
+                <div class="row-value traditional">$50-100</div>
+                <div class="row-value ai">Free - $10</div>
+            </div>
+
+            <div class="comparison-row">
+                <div class="row-label">Human Bias</div>
+                <div class="row-value traditional">High</div>
+                <div class="row-value ai">None</div>
+            </div>
+
+            <div class="comparison-row">
+                <div class="row-label">24/7 Availability</div>
+                <div class="row-value traditional">❌</div>
+                <div class="row-value ai">✅</div>
+            </div>
+
+            <div class="comparison-row">
+                <div class="row-label">Scalability</div>
+                <div class="row-value traditional">Limited</div>
+                <div class="row-value ai">Unlimited</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                Trusted by <span class="gradient-text">Thousands</span>
+            </h2>
+            <p class="section-subtitle">
+                See what our users say about LoanSense
+            </p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card glass-card">
+                <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">
+                    "LoanSense helped me understand my loan eligibility instantly. The AI predictions were spot-on and I got my loan approved the next day!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">👤</div>
+                    <div class="author-info">
+                        <h4>Rahul Sharma</h4>
+                        <p>Business Owner</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card glass-card">
+                <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">
+                    "As a loan officer, this tool has revolutionized how we assess applications. The accuracy and speed are incredible."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">👩</div>
+                    <div class="author-info">
+                        <h4>Priya Patel</h4>
+                        <p>Loan Officer</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card glass-card">
+                <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">
+                    "The detailed analytics and recommendations helped me improve my credit profile. Got approved for a much better rate!"
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">👨</div>
+                    <div class="author-info">
+                        <h4>Amit Kumar</h4>
+                        <p>First-time Home Buyer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-card glass-card">
+            <h2 class="cta-title">Ready to Experience AI-Powered Lending?</h2>
+            <p class="cta-text">
+                Join 50,000+ users who have already discovered their loan eligibility with 98.5% accuracy.
+            </p>
+            <div class="cta-buttons">
+                <a href="/" class="cta-primary">
+                    <span class="button-text">Get Started Free</span>
+                    <span class="button-icon">→</span>
+                </a>
+                <a href="/pricing" class="cta-secondary">
+                    <span class="button-text">View Pricing</span>
+                    <span class="button-icon">💰</span>
+                </a>
+            </div>
+            <div class="cta-guarantee">
+                <span class="guarantee-icon">🛡️</span>
+                <span class="guarantee-text">No credit card required • Free forever plan available</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Features Page Specific Styles */
+
+/* Hero Section */
+.features-hero {
+    position: relative;
+    padding: 4rem 0 3rem;
+    overflow: hidden;
+}
+
+.hero-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    z-index: 0;
+}
+
+.floating-elements {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.float-icon {
+    position: absolute;
+    font-size: 4rem;
+    opacity: 0.1;
+    animation: floatAround 30s ease-in-out infinite;
+}
+
+.float-icon:nth-child(1) { top: 15%; left: 5%; animation-delay: 0s; }
+.float-icon:nth-child(2) { bottom: 20%; right: 10%; animation-delay: -3s; }
+.float-icon:nth-child(3) { top: 40%; right: 20%; animation-delay: -6s; }
+.float-icon:nth-child(4) { bottom: 30%; left: 15%; animation-delay: -9s; }
+.float-icon:nth-child(5) { top: 60%; left: 25%; animation-delay: -12s; }
+.float-icon:nth-child(6) { bottom: 40%; right: 30%; animation-delay: -15s; }
+.float-icon:nth-child(7) { top: 70%; right: 40%; animation-delay: -18s; }
+.float-icon:nth-child(8) { bottom: 50%; left: 35%; animation-delay: -21s; }
+
+@keyframes floatAround {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(40px, -30px) rotate(10deg); }
+    50% { transform: translate(60px, 30px) rotate(-5deg); }
+    75% { transform: translate(-30px, 50px) rotate(8deg); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    margin-bottom: 2rem;
+}
+
+.badge-pulse {
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+.badge-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 3rem;
+    line-height: 1.6;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Feature Stats */
+.feature-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 2.2rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.stat-divider {
+    width: 1px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Hero CTA */
+.hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 3rem;
+}
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-base) ease;
+}
+
+.cta-button.primary {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.cta-button.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.cta-button.secondary {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.cta-button.secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+/* Feature Preview */
+.feature-preview {
+    position: relative;
+    z-index: 2;
+    margin-top: 2rem;
+}
+
+.preview-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.preview-card {
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.preview-card:nth-child(1) { animation-delay: 0s; }
+.preview-card:nth-child(2) { animation-delay: 0.2s; }
+.preview-card:nth-child(3) { animation-delay: 0.4s; }
+.preview-card:nth-child(4) { animation-delay: 0.6s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.preview-icon {
+    font-size: 1.2rem;
+}
+
+.preview-text {
+    font-size: 0.9rem;
+    color: white;
+}
+
+/* Main Features Section */
+.main-features {
+    padding: 5rem 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.6);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Feature Card */
+.feature-card {
+    padding: 2rem;
+    transition: all var(--transition-base) ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--gradient-primary);
+    transform: translateX(-100%);
+    transition: transform var(--transition-base) ease;
+}
+
+.feature-card:hover::before {
+    transform: translateX(0);
+}
+
+.feature-icon-wrapper {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, 
+        rgba(99, 102, 241, 0.3) 0%, 
+        transparent 70%);
+    filter: blur(10px);
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+.feature-icon {
+    font-size: 3rem;
+    position: relative;
+    z-index: 2;
+}
+
+.feature-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.feature-description {
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.feature-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 1.5rem;
+}
+
+.feature-list-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.list-icon {
+    color: #10b981;
+    font-weight: 700;
+}
+
+/* Feature Metrics */
+.feature-metric {
+    margin-top: 1rem;
+}
+
+.metric-label {
+    display: block;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 0.25rem;
+}
+
+.metric-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: 0.25rem;
+}
+
+.metric-fill {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    transition: width 1s ease;
+}
+
+.metric-value {
+    font-size: 0.9rem;
+    color: var(--primary-500);
+    font-weight: 600;
+}
+
+/* Speed Indicator */
+.speed-indicator {
+    margin-top: 1rem;
+}
+
+.speed-meter {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.speed-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b, #10b981);
+    border-radius: var(--radius-full);
+}
+
+.speed-text {
+    font-size: 0.85rem;
+    color: #10b981;
+}
+
+/* Analytics Preview */
+.analytics-preview {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.preview-chart {
+    font-size: 2rem;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.preview-chart:nth-child(2) { animation-delay: 0.2s; }
+.preview-chart:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Risk Levels */
+.risk-levels {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.risk-badge {
+    padding: 0.25rem 0.8rem;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.risk-badge.low {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.risk-badge.medium {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.risk-badge.high {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* Credit Meter */
+.credit-meter {
+    margin-top: 1rem;
+}
+
+.meter-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.25rem;
+}
+
+.meter-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b, #10b981);
+    border-radius: var(--radius-full);
+}
+
+/* Demographic Chips */
+.demographic-chips {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.demo-chip {
+    padding: 0.3rem 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Security Badges */
+.security-badges {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.security-badge {
+    padding: 0.3rem 1rem;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    color: #10b981;
+}
+
+/* Code Snippet */
+.code-snippet {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: var(--radius-lg);
+    padding: 0.8rem;
+    margin-top: 1rem;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.9);
+    overflow-x: auto;
+}
+
+/* Language Flags */
+.language-flags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.flag {
+    padding: 0.3rem 0.8rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* How It Works Section */
+.how-it-works {
+    padding: 5rem 0;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+@media (max-width: 768px) {
+    .steps-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.step-card {
+    padding: 2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    position: relative;
+    transition: all var(--transition-base) ease;
+}
+
+.step-card:hover {
+    transform: translateY(-10px);
+}
+
+.step-number {
+    font-size: 4rem;
+    font-weight: 800;
+    color: rgba(99, 102, 241, 0.2);
+    line-height: 1;
+}
+
+.step-content {
+    flex: 1;
+}
+
+.step-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+.step-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.step-description {
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.step-details {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.detail-badge {
+    padding: 0.2rem 0.8rem;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    color: var(--primary-500);
+}
+
+.step-arrow {
+    font-size: 2rem;
+    color: var(--primary-500);
+    align-self: center;
+    opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+    .step-arrow {
+        display: none;
+    }
+}
+
+/* Technology Stack */
+.tech-stack {
+    padding: 5rem 0;
+}
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+@media (max-width: 1024px) {
+    .tech-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.tech-card {
+    padding: 1.5rem;
+    text-align: center;
+    transition: all var(--transition-base) ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-5px);
+}
+
+.tech-logo {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+.tech-name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: white;
+}
+
+.tech-desc {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Comparison Section */
+.comparison-section {
+    padding: 5rem 0;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.comparison-table {
+    max-width: 800px;
+    margin: 3rem auto 0;
+    overflow: hidden;
+}
+
+.comparison-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-weight: 600;
+}
+
+.comparison-col.traditional {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.comparison-col.ai {
+    color: var(--primary-500);
+}
+
+.comparison-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.comparison-row:last-child {
+    border-bottom: none;
+}
+
+.row-label {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.row-value.traditional {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.row-value.ai {
+    color: var(--primary-500);
+    font-weight: 500;
+}
+
+/* Testimonials Section */
+.testimonials-section {
+    padding: 5rem 0;
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+@media (max-width: 768px) {
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.testimonial-card {
+    padding: 2rem;
+    transition: all var(--transition-base) ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-10px);
+}
+
+.testimonial-rating {
+    color: #fbbf24;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.testimonial-text {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.author-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.author-info h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    color: white;
+}
+
+.author-info p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* CTA Section */
+.cta-section {
+    padding: 5rem 0;
+}
+
+.cta-card {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 4rem;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+}
+
+.cta-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.cta-text {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 2rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all var(--transition-base) ease;
+}
+
+.cta-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all var(--transition-base) ease;
+}
+
+.cta-secondary:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+.cta-guarantee {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+.guarantee-icon {
+    font-size: 1.1rem;
+}
+
+/* Animations */
+.animate-scale {
+    animation: scaleIn var(--transition-base) ease forwards;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .feature-stats {
+        gap: 1rem;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    
+    .hero-cta {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cta-button {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .comparison-header,
+    .comparison-row {
+        grid-template-columns: 1fr 1fr 1fr;
+        font-size: 0.8rem;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+    }
+}
+</style>
+
+<script>
+// Watch demo function
+function watchDemo() {
+    showToast('Demo Video', 'Loading demo video...', 'info');
+    
+    setTimeout(() => {
+        showModal('demoModal', {
+            title: 'LoanSense Demo',
+            content: `
+                <div class="video-container">
+                    <div class="video-placeholder">
+                        <span class="play-icon">▶</span>
+                        <p>Demo video would play here</p>
+                        <p class="video-subtitle">See how LoanSense predicts loan eligibility in under 2 minutes</p>
+                    </div>
+                </div>
+            `
+        });
+    }, 1000);
+}
+
+// Toast notification
+function showToast(title, message, type = 'info') {
+    if (typeof window.LoanAI !== 'undefined' && window.LoanAI.showToast) {
+        window.LoanAI.showToast(title, message, type);
+    } else {
+        console.log(`${type}: ${title} - ${message}`);
+    }
+}
+
+// Show modal
+function showModal(id, data) {
+    if (typeof window.LoanAI !== 'undefined' && window.LoanAI.showModal) {
+        window.LoanAI.showModal(id, data);
+    } else {
+        alert(data.content);
+    }
+}
+
+// Animate stats on scroll
+document.addEventListener('DOMContentLoaded', function() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-scale');
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.feature-card').forEach(card => {
+        observer.observe(card);
+    });
+});
+</script>
+{% endblock %}

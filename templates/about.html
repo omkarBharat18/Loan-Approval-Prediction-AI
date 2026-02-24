@@ -1,0 +1,1199 @@
+{% extends "base.html" %}
+
+{% block title %}About Omkar Sarak - Founder & AI Visionary | LoanSense{% endblock %}
+
+{% block content %}
+<!-- Hero Section - Professional & Clean -->
+<section class="about-hero">
+    <div class="container">
+        <div class="hero-grid">
+            <!-- Left Content -->
+            <div class="hero-content">
+                <div class="badge">👋 Welcome to my world</div>
+                <h1 class="hero-title">
+                    I'm <span class="gradient-text">Omkar Sarak</span>
+                </h1>
+                <p class="hero-subtitle">AI Visionary & Machine Learning Expert</p>
+                <p class="hero-description">
+                    Transforming complex data into intelligent solutions. Founded LoanSense to 
+                    revolutionize lending with cutting-edge artificial intelligence, making 
+                    financial services accessible to everyone.
+                </p>
+                
+                <!-- Social Links -->
+                <div class="social-links">
+                    <a href="#" class="social-link">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="social-link">
+                        <i class="fab fa-medium-m"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Content - Profile Card -->
+            <div class="hero-profile">
+                <div class="profile-card">
+                    <div class="profile-image">
+                        <span class="initials">OS</span>
+                    </div>
+                    <h2 class="profile-name">Omkar Sarak</h2>
+                    <p class="profile-title">Founder & Chief AI Architect</p>
+                    <p class="profile-company">LoanSense</p>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">7+</span>
+                            <span class="stat-label">Years</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">50+</span>
+                            <span class="stat-label">Projects</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">98.5%</span>
+                            <span class="stat-label">Accuracy</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <a href="/contact" class="btn btn-primary">Contact Me</a>
+                        <button class="btn btn-outline" onclick="downloadResume()">
+                            <i class="fas fa-download"></i>
+                            Resume
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" onclick="scrollToStory()">
+        <span class="scroll-text">Scroll</span>
+        <span class="scroll-arrow">↓</span>
+    </div>
+</section>
+
+<!-- Journey Section -->
+<section class="journey-section" id="story">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Professional Journey</h2>
+            <p class="section-subtitle">The path that led to founding LoanSense</p>
+        </div>
+
+        <div class="timeline">
+            <!-- Timeline Item 1 -->
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2018</span>
+                    <h3 class="timeline-title">Started AI Journey</h3>
+                    <p class="timeline-description">
+                        Began exploring machine learning and artificial intelligence during 
+                        computer science studies at IIT Bombay.
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">ML Basics</span>
+                        <span class="tag">Research</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2019</span>
+                    <h3 class="timeline-title">First ML Project</h3>
+                    <p class="timeline-description">
+                        Developed predictive model for stock market analysis, achieving 
+                        85% accuracy using deep learning.
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">Keras</span>
+                        <span class="tag">Finance</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2020</span>
+                    <h3 class="timeline-title">AI Consultant</h3>
+                    <p class="timeline-description">
+                        Worked with 15+ startups to implement AI solutions, helping them 
+                        scale with machine learning.
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="tag">Consulting</span>
+                        <span class="tag">Strategy</span>
+                        <span class="tag">Startups</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Item 4 -->
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2021</span>
+                    <h3 class="timeline-title">Founded LoanSense</h3>
+                    <p class="timeline-description">
+                        Launched LoanSense to democratize loan eligibility using advanced 
+                        AI algorithms and machine learning.
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="tag">Entrepreneurship</span>
+                        <span class="tag">FinTech</span>
+                        <span class="tag">Leadership</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline Item 5 -->
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2023</span>
+                    <h3 class="timeline-title">Global Recognition</h3>
+                    <p class="timeline-description">
+                        LoanSense reached 50,000+ users with 98.5% accuracy, expanding 
+                        to 5 countries worldwide.
+                    </p>
+                    <div class="timeline-tags">
+                        <span class="tag">Scale</span>
+                        <span class="tag">Global</span>
+                        <span class="tag">Impact</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Expertise Section -->
+<section class="expertise-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Areas of Expertise</h2>
+            <p class="section-subtitle">Specialized skills driving LoanSense's AI engine</p>
+        </div>
+
+        <div class="expertise-grid">
+            <!-- Expertise Card 1 -->
+            <div class="expertise-card">
+                <div class="expertise-icon">🧠</div>
+                <h3 class="expertise-title">Machine Learning</h3>
+                <p class="expertise-description">
+                    Deep expertise in supervised and unsupervised learning algorithms 
+                    for predictive analytics and pattern recognition.
+                </p>
+                <div class="expertise-level">
+                    <span class="level-label">Expertise Level</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 95%"></div>
+                    </div>
+                    <span class="level-percentage">95%</span>
+                </div>
+            </div>
+
+            <!-- Expertise Card 2 -->
+            <div class="expertise-card">
+                <div class="expertise-icon">📊</div>
+                <h3 class="expertise-title">Deep Learning</h3>
+                <p class="expertise-description">
+                    Building complex neural networks for advanced pattern recognition, 
+                    NLP, and decision-making systems.
+                </p>
+                <div class="expertise-level">
+                    <span class="level-label">Expertise Level</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 88%"></div>
+                    </div>
+                    <span class="level-percentage">88%</span>
+                </div>
+            </div>
+
+            <!-- Expertise Card 3 -->
+            <div class="expertise-card">
+                <div class="expertise-icon">📈</div>
+                <h3 class="expertise-title">Data Science</h3>
+                <p class="expertise-description">
+                    Transforming raw data into actionable insights through statistical 
+                    analysis and predictive modeling.
+                </p>
+                <div class="expertise-level">
+                    <span class="level-label">Expertise Level</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 92%"></div>
+                    </div>
+                    <span class="level-percentage">92%</span>
+                </div>
+            </div>
+
+            <!-- Expertise Card 4 -->
+            <div class="expertise-card">
+                <div class="expertise-icon">🏦</div>
+                <h3 class="expertise-title">Financial Technology</h3>
+                <p class="expertise-description">
+                    Specialized knowledge in FinTech, credit scoring algorithms, 
+                    and risk assessment models.
+                </p>
+                <div class="expertise-level">
+                    <span class="level-label">Expertise Level</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 90%"></div>
+                    </div>
+                    <span class="level-percentage">90%</span>
+                </div>
+            </div>
+
+            <!-- Expertise Card 5 -->
+            <div class="expertise-card">
+                <div class="expertise-icon">⚙️</div>
+                <h3 class="expertise-title">MLOps</h3>
+                <p class="expertise-description">
+                    Deploying and maintaining machine learning models in production 
+                    environments at scale.
+                </p>
+                <div class="expertise-level">
+                    <span class="level-label">Expertise Level</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 85%"></div>
+                    </div>
+                    <span class="level-percentage">85%</span>
+                </div>
+            </div>
+
+            <!-- Expertise Card 6 -->
+            <div class="expertise-card">
+                <div class="expertise-icon">🎯</div>
+                <h3 class="expertise-title">Predictive Analytics</h3>
+                <p class="expertise-description">
+                    Creating highly accurate models for forecasting, trend analysis, 
+                    and risk assessment.
+                </p>
+                <div class="expertise-level">
+                    <span class="level-label">Expertise Level</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 94%"></div>
+                    </div>
+                    <span class="level-percentage">94%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Achievements Section -->
+<section class="achievements-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Key Achievements</h2>
+            <p class="section-subtitle">Recognition and milestones in AI</p>
+        </div>
+
+        <div class="achievements-grid">
+            <!-- Achievement 1 -->
+            <div class="achievement-card">
+                <div class="achievement-icon">🏆</div>
+                <div class="achievement-content">
+                    <h3 class="achievement-title">Best AI Innovation Award</h3>
+                    <p class="achievement-description">
+                        Recognized for groundbreaking work in financial AI at TechCrunch Disrupt 2022
+                    </p>
+                </div>
+            </div>
+
+            <!-- Achievement 2 -->
+            <div class="achievement-card">
+                <div class="achievement-icon">📝</div>
+                <div class="achievement-content">
+                    <h3 class="achievement-title">Published Research</h3>
+                    <p class="achievement-description">
+                        Author of "Neural Networks in Credit Scoring" - Journal of AI Research
+                    </p>
+                </div>
+            </div>
+
+            <!-- Achievement 3 -->
+            <div class="achievement-card">
+                <div class="achievement-icon">🎤</div>
+                <div class="achievement-content">
+                    <h3 class="achievement-title">Keynote Speaker</h3>
+                    <p class="achievement-description">
+                        Presented at World AI Summit, ML Conference, and FinTech Innovation Forum
+                    </p>
+                </div>
+            </div>
+
+            <!-- Achievement 4 -->
+            <div class="achievement-card">
+                <div class="achievement-icon">💡</div>
+                <div class="achievement-content">
+                    <h3 class="achievement-title">3 Patents Pending</h3>
+                    <p class="achievement-description">
+                        Innovative algorithms for real-time credit risk assessment
+                    </p>
+                </div>
+            </div>
+
+            <!-- Achievement 5 -->
+            <div class="achievement-card">
+                <div class="achievement-icon">🌐</div>
+                <div class="achievement-content">
+                    <h3 class="achievement-title">Open Source Contributor</h3>
+                    <p class="achievement-description">
+                        Major contributions to TensorFlow, scikit-learn, and PyTorch
+                    </p>
+                </div>
+            </div>
+
+            <!-- Achievement 6 -->
+            <div class="achievement-card">
+                <div class="achievement-icon">🎓</div>
+                <div class="achievement-content">
+                    <h3 class="achievement-title">Mentor</h3>
+                    <p class="achievement-description">
+                        Guided 50+ aspiring data scientists through AI mastery program
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Philosophy Section -->
+<section class="philosophy-section">
+    <div class="container">
+        <div class="philosophy-card">
+            <span class="quote-mark">"</span>
+            <h2 class="philosophy-title">My Philosophy</h2>
+            <p class="philosophy-text">
+                I believe AI should be accessible, ethical, and transformative. Every line of code 
+                I write is aimed at making complex financial decisions simple, fair, and transparent. 
+                LoanSense isn't just a product - it's my vision of democratizing access to credit 
+                through the power of artificial intelligence.
+            </p>
+            <div class="philosophy-author">— Omkar Sarak</div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number counter" data-target="7">0</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number counter" data-target="50">0</div>
+                <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number counter" data-target="100">0</div>
+                <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number counter" data-target="15">0</div>
+                <div class="stat-label">Awards Won</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Connect Section -->
+<section class="connect-section">
+    <div class="container">
+        <div class="connect-card">
+            <h2 class="connect-title">Let's Connect</h2>
+            <p class="connect-text">
+                Interested in collaborating or discussing AI? I'm always open to new 
+                opportunities and interesting conversations.
+            </p>
+            <div class="connect-actions">
+                <a href="/contact" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i>
+                    Send Message
+                </a>
+                <button class="btn btn-outline" onclick="scheduleCall()">
+                    <i class="fas fa-calendar-alt"></i>
+                    Schedule Call
+                </button>
+            </div>
+            <div class="contact-info">
+                <span class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    omkar.sarak@loansense.com
+                </span>
+                <span class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    +1 (234) 567-890
+                </span>
+                <span class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    San Francisco, CA
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* About Page Styles - Classic Professional */
+
+/* Hero Section */
+.about-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 120px 0 60px;
+    background: linear-gradient(135deg, #0B1120 0%, #1a1f2e 100%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+/* Hero Content */
+.hero-content {
+    max-width: 600px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 30px;
+    color: #818cf8;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 2rem;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: white;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: #818cf8;
+    margin-bottom: 1.5rem;
+}
+
+.hero-description {
+    font-size: 1.1rem;
+    color: #9ca3af;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-link {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    color: #9ca3af;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background: #6366f1;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Profile Card */
+.profile-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 2.5rem;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.profile-image {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+}
+
+.initials {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: white;
+}
+
+.profile-name {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.profile-title {
+    color: #9ca3af;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.profile-company {
+    color: #6366f1;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.profile-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.profile-actions .btn {
+    min-width: 120px;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    color: #6b7280;
+    transition: color 0.3s ease;
+}
+
+.scroll-indicator:hover {
+    color: #6366f1;
+}
+
+.scroll-text {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.scroll-arrow {
+    font-size: 1.25rem;
+    animation: bounce 2s infinite;
+}
+
+/* Journey Section */
+.journey-section {
+    padding: 6rem 0;
+    background: #0f1422;
+}
+
+.timeline {
+    max-width: 800px;
+    margin: 3rem auto 0;
+    position: relative;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, #6366f1 10%, #6366f1 90%, transparent);
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 3rem;
+    margin-bottom: 3rem;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -5px;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    background: #6366f1;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+}
+
+.timeline-marker::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: -4px;
+    width: 20px;
+    height: 20px;
+    background: rgba(99, 102, 241, 0.2);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+.timeline-year {
+    display: inline-block;
+    padding: 0.25rem 1rem;
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 20px;
+    color: #818cf8;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-description {
+    color: #9ca3af;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.timeline-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.tag {
+    padding: 0.25rem 0.75rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+/* Expertise Section */
+.expertise-section {
+    padding: 6rem 0;
+    background: #0B1120;
+}
+
+.expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.expertise-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.expertise-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(99, 102, 241, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.expertise-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.expertise-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.expertise-description {
+    color: #9ca3af;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.expertise-level {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.level-label {
+    font-size: 0.75rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+    border-radius: 2px;
+}
+
+.level-percentage {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #818cf8;
+}
+
+/* Achievements Section */
+.achievements-section {
+    padding: 6rem 0;
+    background: #0f1422;
+}
+
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.achievement-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.achievement-card:hover {
+    transform: translateX(5px);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.achievement-icon {
+    font-size: 2rem;
+    min-width: 48px;
+    text-align: center;
+}
+
+.achievement-content {
+    flex: 1;
+}
+
+.achievement-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 0.25rem;
+}
+
+.achievement-description {
+    font-size: 0.875rem;
+    color: #9ca3af;
+    line-height: 1.5;
+}
+
+/* Philosophy Section */
+.philosophy-section {
+    padding: 6rem 0;
+    background: #0B1120;
+}
+
+.philosophy-card {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.quote-mark {
+    position: absolute;
+    top: 1rem;
+    left: 2rem;
+    font-size: 4rem;
+    color: rgba(99, 102, 241, 0.1);
+    font-family: serif;
+}
+
+.philosophy-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 1.5rem;
+}
+
+.philosophy-text {
+    font-size: 1.125rem;
+    line-height: 1.8;
+    color: #9ca3af;
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.philosophy-author {
+    font-size: 1rem;
+    color: #818cf8;
+    font-weight: 500;
+}
+
+/* Stats Section */
+.stats-section {
+    padding: 4rem 0;
+    background: #0f1422;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Connect Section */
+.connect-section {
+    padding: 4rem 0;
+    background: #0B1120;
+}
+
+.connect-card {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    text-align: center;
+}
+
+.connect-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.connect-text {
+    color: #9ca3af;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.connect-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    color: #6b7280;
+    font-size: 0.875rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.contact-item i {
+    color: #818cf8;
+}
+
+/* Animations */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    
+    .hero-content {
+        text-align: center;
+        margin: 0 auto;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .hero-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-stats {
+        gap: 1rem;
+    }
+    
+    .profile-actions {
+        flex-direction: column;
+    }
+    
+    .timeline::before {
+        left: 15px;
+    }
+    
+    .timeline-item {
+        padding-left: 2.5rem;
+    }
+    
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-info {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .philosophy-card {
+        padding: 2rem;
+    }
+    
+    .philosophy-text {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .expertise-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+// Download Resume
+function downloadResume() {
+    const resumeContent = `
+OMKAR SARAK
+Founder & Chief AI Architect @ LoanSense
+
+SUMMARY
+AI Visionary with 7+ years of experience in machine learning and artificial intelligence. 
+Founded LoanSense to revolutionize lending with cutting-edge AI technology.
+
+EXPERIENCE
+Founder & Chief AI Architect | LoanSense (2021 - Present)
+- Developed AI models with 98.5% accuracy for loan eligibility prediction
+- Scaled platform to 50,000+ users across 5 countries
+- Led team of 15 AI engineers and data scientists
+
+AI Consultant (2020 - 2021)
+- Advised 20+ startups on AI implementation
+- Built custom ML solutions for FinTech companies
+
+EDUCATION
+M.S. in Computer Science (AI Specialization) | Stanford University
+B.Tech in Computer Science | IIT Bombay
+
+ACHIEVEMENTS
+- Best AI Innovation Award at TechCrunch Disrupt 2022
+- 3 patents pending in AI-based credit scoring
+- Keynote speaker at World AI Summit
+
+CONTACT
+Email: omkar.sarak@loansense.com
+Location: San Francisco, CA
+    `;
+    
+    const blob = new Blob([resumeContent], { type: 'text/plain' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Omkar_Sarak_Resume.txt';
+    a.click();
+    window.URL.revokeObjectURL(url);
+    
+    showToast('Success', 'Resume downloaded successfully!', 'success');
+}
+
+// Schedule Call
+function scheduleCall() {
+    showToast('Schedule Call', 'Redirecting to calendar...', 'info');
+    setTimeout(() => {
+        window.location.href = '/contact?schedule=call';
+    }, 1500);
+}
+
+// Scroll to story
+function scrollToStory() {
+    document.getElementById('story').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Toast notification
+function showToast(title, message, type = 'info') {
+    if (typeof window.LoanAI !== 'undefined' && window.LoanAI.showToast) {
+        window.LoanAI.showToast(title, message, type);
+    } else {
+        alert(`${title}: ${message}`);
+    }
+}
+
+// Counter animation
+document.addEventListener('DOMContentLoaded', function() {
+    const counters = document.querySelectorAll('.counter');
+    
+    const animateCounter = (counter) => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        let current = 0;
+        const increment = target / 50;
+        const duration = 1500;
+        const stepTime = duration / 50;
+        
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+            } else {
+                counter.textContent = Math.ceil(current);
+            }
+        }, stepTime);
+    };
+    
+    // Intersection Observer for counters
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counter = entry.target;
+                animateCounter(counter);
+                observer.unobserve(counter);
+            }
+        });
+    }, { threshold: 0.5 });
+    
+    counters.forEach(counter => observer.observe(counter));
+});
+</script>
+{% endblock %}

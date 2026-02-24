@@ -1,0 +1,2038 @@
+{% extends "base.html" %}
+
+{% block title %}My Loan Applications - LoanSense{% endblock %}
+
+{% block content %}
+<!-- Applications Header Section -->
+<section class="applications-header">
+    <div class="container">
+        <!-- Header Content -->
+        <div class="header-content animate-slide-up">
+            <div class="header-left">
+                <h1 class="header-title">
+                    My <span class="gradient-text">Applications</span>
+                </h1>
+                <p class="header-subtitle">Track and manage all your loan applications in one place</p>
+            </div>
+            <div class="header-right">
+                <a href="/" class="new-application-btn">
+                    <span class="btn-icon">+</span>
+                    <span>New Application</span>
+                    <span class="btn-glow"></span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid animate-slide-up delay-1">
+            <div class="stat-card glass-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-content">
+                    <span class="stat-label">Total Applications</span>
+                    <span class="stat-value" id="totalApps">24</span>
+                </div>
+                <div class="stat-trend positive">
+                    <span class="trend-icon">↑</span>
+                    <span class="trend-value">+12%</span>
+                </div>
+            </div>
+
+            <div class="stat-card glass-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-content">
+                    <span class="stat-label">Approved</span>
+                    <span class="stat-value" id="approvedApps">16</span>
+                </div>
+                <div class="stat-trend positive">
+                    <span class="trend-icon">↑</span>
+                    <span class="trend-value">+8%</span>
+                </div>
+            </div>
+
+            <div class="stat-card glass-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-content">
+                    <span class="stat-label">Pending</span>
+                    <span class="stat-value" id="pendingApps">5</span>
+                </div>
+                <div class="stat-trend neutral">
+                    <span class="trend-icon">→</span>
+                    <span class="trend-value">0%</span>
+                </div>
+            </div>
+
+            <div class="stat-card glass-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-content">
+                    <span class="stat-label">Total Amount</span>
+                    <span class="stat-value" id="totalAmount">₹45.2L</span>
+                </div>
+                <div class="stat-trend positive">
+                    <span class="trend-icon">↑</span>
+                    <span class="trend-value">+15%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="filters-section animate-slide-up delay-2">
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search applications by ID, amount, or status..." id="searchInput">
+                <button class="search-btn" onclick="searchApplications()">
+                    <span>Search</span>
+                </button>
+            </div>
+
+            <div class="filter-wrapper">
+                <div class="filter-dropdown">
+                    <button class="filter-btn" onclick="toggleFilterDropdown()">
+                        <span class="filter-icon">⚙️</span>
+                        <span>Filter</span>
+                        <span class="filter-arrow">▼</span>
+                    </button>
+                    <div class="filter-menu glass-card" id="filterMenu">
+                        <div class="filter-header">
+                            <h4>Filter Applications</h4>
+                            <button class="clear-filters" onclick="clearFilters()">Clear all</button>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label class="filter-label">Status</label>
+                            <div class="filter-options">
+                                <label class="filter-checkbox">
+                                    <input type="checkbox" value="approved" checked>
+                                    <span class="checkmark"></span>
+                                    <span>Approved</span>
+                                </label>
+                                <label class="filter-checkbox">
+                                    <input type="checkbox" value="pending" checked>
+                                    <span class="checkmark"></span>
+                                    <span>Pending</span>
+                                </label>
+                                <label class="filter-checkbox">
+                                    <input type="checkbox" value="rejected" checked>
+                                    <span class="checkmark"></span>
+                                    <span>Rejected</span>
+                                </label>
+                                <label class="filter-checkbox">
+                                    <input type="checkbox" value="processing" checked>
+                                    <span class="checkmark"></span>
+                                    <span>Processing</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Date Range</label>
+                            <select class="filter-select">
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                                <option>Last 3 months</option>
+                                <option>Last year</option>
+                                <option>Custom range</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label class="filter-label">Amount Range</label>
+                            <div class="range-inputs">
+                                <input type="number" placeholder="Min" class="range-input">
+                                <span class="range-separator">-</span>
+                                <input type="number" placeholder="Max" class="range-input">
+                            </div>
+                        </div>
+
+                        <button class="apply-filters" onclick="applyFilters()">
+                            Apply Filters
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sort-dropdown">
+                    <select class="sort-select" onchange="sortApplications(this.value)">
+                        <option value="newest">Sort by: Newest</option>
+                        <option value="oldest">Sort by: Oldest</option>
+                        <option value="amount-high">Amount: High to Low</option>
+                        <option value="amount-low">Amount: Low to High</option>
+                        <option value="status">Status</option>
+                    </select>
+                </div>
+
+                <div class="view-toggle">
+                    <button class="view-btn active" onclick="toggleView('grid')">
+                        <span class="view-icon">📱</span>
+                    </button>
+                    <button class="view-btn" onclick="toggleView('list')">
+                        <span class="view-icon">📋</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Applications Grid View -->
+<section class="applications-grid-view" id="gridView">
+    <div class="container">
+        <div class="applications-grid">
+            <!-- Application Card 1 -->
+            <div class="application-card glass-card" data-status="approved" data-date="2024-01-15" data-amount="250000">
+                <div class="card-header">
+                    <div class="application-id">
+                        <span class="id-label">APP-2024-001</span>
+                        <span class="status-badge approved">Approved</span>
+                    </div>
+                    <span class="application-date">Jan 15, 2024</span>
+                </div>
+                
+                <div class="card-body">
+                    <div class="applicant-info">
+                        <div class="applicant-avatar">👤</div>
+                        <div class="applicant-details">
+                            <h3 class="applicant-name">Rahul Sharma</h3>
+                            <p class="applicant-email">rahul.sharma@email.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="loan-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Loan Amount</span>
+                            <span class="detail-value">₹2,50,000</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Term</span>
+                            <span class="detail-value">36 months</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Interest</span>
+                            <span class="detail-value">8.5%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">EMI</span>
+                            <span class="detail-value">₹7,890</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Processing</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="footer-actions">
+                        <button class="action-btn view" onclick="viewApplication('APP-2024-001')">
+                            <span class="btn-icon">👁️</span>
+                            <span>View</span>
+                        </button>
+                        <button class="action-btn download" onclick="downloadApplication('APP-2024-001')">
+                            <span class="btn-icon">📥</span>
+                            <span>Download</span>
+                        </button>
+                        <button class="action-btn more" onclick="showMoreOptions('APP-2024-001')">
+                            <span class="btn-icon">⋯</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application Card 2 -->
+            <div class="application-card glass-card" data-status="pending" data-date="2024-01-18" data-amount="500000">
+                <div class="card-header">
+                    <div class="application-id">
+                        <span class="id-label">APP-2024-002</span>
+                        <span class="status-badge pending">Pending</span>
+                    </div>
+                    <span class="application-date">Jan 18, 2024</span>
+                </div>
+                
+                <div class="card-body">
+                    <div class="applicant-info">
+                        <div class="applicant-avatar">👩</div>
+                        <div class="applicant-details">
+                            <h3 class="applicant-name">Priya Patel</h3>
+                            <p class="applicant-email">priya.patel@email.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="loan-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Loan Amount</span>
+                            <span class="detail-value">₹5,00,000</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Term</span>
+                            <span class="detail-value">48 months</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Interest</span>
+                            <span class="detail-value">9.2%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">EMI</span>
+                            <span class="detail-value">₹12,450</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Processing</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="footer-actions">
+                        <button class="action-btn view" onclick="viewApplication('APP-2024-002')">
+                            <span class="btn-icon">👁️</span>
+                            <span>View</span>
+                        </button>
+                        <button class="action-btn download" onclick="downloadApplication('APP-2024-002')">
+                            <span class="btn-icon">📥</span>
+                            <span>Download</span>
+                        </button>
+                        <button class="action-btn more" onclick="showMoreOptions('APP-2024-002')">
+                            <span class="btn-icon">⋯</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application Card 3 -->
+            <div class="application-card glass-card" data-status="processing" data-date="2024-01-19" data-amount="350000">
+                <div class="card-header">
+                    <div class="application-id">
+                        <span class="id-label">APP-2024-003</span>
+                        <span class="status-badge processing">Processing</span>
+                    </div>
+                    <span class="application-date">Jan 19, 2024</span>
+                </div>
+                
+                <div class="card-body">
+                    <div class="applicant-info">
+                        <div class="applicant-avatar">👨</div>
+                        <div class="applicant-details">
+                            <h3 class="applicant-name">Amit Kumar</h3>
+                            <p class="applicant-email">amit.kumar@email.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="loan-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Loan Amount</span>
+                            <span class="detail-value">₹3,50,000</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Term</span>
+                            <span class="detail-value">24 months</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Interest</span>
+                            <span class="detail-value">8.9%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">EMI</span>
+                            <span class="detail-value">₹15,980</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Processing</span>
+                            <span>30%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 30%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="footer-actions">
+                        <button class="action-btn view" onclick="viewApplication('APP-2024-003')">
+                            <span class="btn-icon">👁️</span>
+                            <span>View</span>
+                        </button>
+                        <button class="action-btn download" onclick="downloadApplication('APP-2024-003')">
+                            <span class="btn-icon">📥</span>
+                            <span>Download</span>
+                        </button>
+                        <button class="action-btn more" onclick="showMoreOptions('APP-2024-003')">
+                            <span class="btn-icon">⋯</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application Card 4 -->
+            <div class="application-card glass-card" data-status="rejected" data-date="2024-01-12" data-amount="750000">
+                <div class="card-header">
+                    <div class="application-id">
+                        <span class="id-label">APP-2024-004</span>
+                        <span class="status-badge rejected">Rejected</span>
+                    </div>
+                    <span class="application-date">Jan 12, 2024</span>
+                </div>
+                
+                <div class="card-body">
+                    <div class="applicant-info">
+                        <div class="applicant-avatar">👩</div>
+                        <div class="applicant-details">
+                            <h3 class="applicant-name">Neha Singh</h3>
+                            <p class="applicant-email">neha.singh@email.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="loan-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Loan Amount</span>
+                            <span class="detail-value">₹7,50,000</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Term</span>
+                            <span class="detail-value">60 months</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Interest</span>
+                            <span class="detail-value">10.2%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">EMI</span>
+                            <span class="detail-value">₹16,020</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Processing</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="footer-actions">
+                        <button class="action-btn view" onclick="viewApplication('APP-2024-004')">
+                            <span class="btn-icon">👁️</span>
+                            <span>View</span>
+                        </button>
+                        <button class="action-btn download" onclick="downloadApplication('APP-2024-004')">
+                            <span class="btn-icon">📥</span>
+                            <span>Download</span>
+                        </button>
+                        <button class="action-btn more" onclick="showMoreOptions('APP-2024-004')">
+                            <span class="btn-icon">⋯</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application Card 5 -->
+            <div class="application-card glass-card" data-status="approved" data-date="2024-01-10" data-amount="125000">
+                <div class="card-header">
+                    <div class="application-id">
+                        <span class="id-label">APP-2024-005</span>
+                        <span class="status-badge approved">Approved</span>
+                    </div>
+                    <span class="application-date">Jan 10, 2024</span>
+                </div>
+                
+                <div class="card-body">
+                    <div class="applicant-info">
+                        <div class="applicant-avatar">👨</div>
+                        <div class="applicant-details">
+                            <h3 class="applicant-name">Vikram Mehta</h3>
+                            <p class="applicant-email">vikram.mehta@email.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="loan-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Loan Amount</span>
+                            <span class="detail-value">₹1,25,000</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Term</span>
+                            <span class="detail-value">12 months</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Interest</span>
+                            <span class="detail-value">7.5%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">EMI</span>
+                            <span class="detail-value">₹10,850</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Processing</span>
+                            <span>100%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="footer-actions">
+                        <button class="action-btn view" onclick="viewApplication('APP-2024-005')">
+                            <span class="btn-icon">👁️</span>
+                            <span>View</span>
+                        </button>
+                        <button class="action-btn download" onclick="downloadApplication('APP-2024-005')">
+                            <span class="btn-icon">📥</span>
+                            <span>Download</span>
+                        </button>
+                        <button class="action-btn more" onclick="showMoreOptions('APP-2024-005')">
+                            <span class="btn-icon">⋯</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application Card 6 -->
+            <div class="application-card glass-card" data-status="pending" data-date="2024-01-20" data-amount="900000">
+                <div class="card-header">
+                    <div class="application-id">
+                        <span class="id-label">APP-2024-006</span>
+                        <span class="status-badge pending">Pending</span>
+                    </div>
+                    <span class="application-date">Jan 20, 2024</span>
+                </div>
+                
+                <div class="card-body">
+                    <div class="applicant-info">
+                        <div class="applicant-avatar">👨</div>
+                        <div class="applicant-details">
+                            <h3 class="applicant-name">Rajesh Gupta</h3>
+                            <p class="applicant-email">rajesh.gupta@email.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="loan-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Loan Amount</span>
+                            <span class="detail-value">₹9,00,000</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Term</span>
+                            <span class="detail-value">72 months</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Interest</span>
+                            <span class="detail-value">9.8%</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">EMI</span>
+                            <span class="detail-value">₹16,450</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-section">
+                        <div class="progress-label">
+                            <span>Processing</span>
+                            <span>45%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 45%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <div class="footer-actions">
+                        <button class="action-btn view" onclick="viewApplication('APP-2024-006')">
+                            <span class="btn-icon">👁️</span>
+                            <span>View</span>
+                        </button>
+                        <button class="action-btn download" onclick="downloadApplication('APP-2024-006')">
+                            <span class="btn-icon">📥</span>
+                            <span>Download</span>
+                        </button>
+                        <button class="action-btn more" onclick="showMoreOptions('APP-2024-006')">
+                            <span class="btn-icon">⋯</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-section">
+            <div class="pagination-info">
+                Showing <span class="highlight">1-6</span> of <span class="highlight">24</span> applications
+            </div>
+            <div class="pagination-controls">
+                <button class="pagination-btn prev" disabled>
+                    <span class="btn-icon">←</span>
+                    <span>Previous</span>
+                </button>
+                <div class="page-numbers">
+                    <button class="page-number active">1</button>
+                    <button class="page-number">2</button>
+                    <button class="page-number">3</button>
+                    <button class="page-number">4</button>
+                    <span class="page-dots">...</span>
+                    <button class="page-number">8</button>
+                </div>
+                <button class="pagination-btn next">
+                    <span>Next</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Applications List View (Initially Hidden) -->
+<section class="applications-list-view" id="listView" style="display: none;">
+    <div class="container">
+        <div class="applications-list">
+            <!-- List Header -->
+            <div class="list-header glass-card">
+                <div class="list-col">Application ID</div>
+                <div class="list-col">Applicant</div>
+                <div class="list-col">Amount</div>
+                <div class="list-col">Term</div>
+                <div class="list-col">Status</div>
+                <div class="list-col">Date</div>
+                <div class="list-col">Actions</div>
+            </div>
+
+            <!-- List Item 1 -->
+            <div class="list-item glass-card" data-status="approved">
+                <div class="list-col">APP-2024-001</div>
+                <div class="list-col">
+                    <div class="list-applicant">
+                        <span class="list-avatar">👤</span>
+                        <span>Rahul Sharma</span>
+                    </div>
+                </div>
+                <div class="list-col">₹2,50,000</div>
+                <div class="list-col">36 mo</div>
+                <div class="list-col">
+                    <span class="status-badge approved">Approved</span>
+                </div>
+                <div class="list-col">Jan 15, 2024</div>
+                <div class="list-col">
+                    <div class="list-actions">
+                        <button class="list-action view" onclick="viewApplication('APP-2024-001')">👁️</button>
+                        <button class="list-action download" onclick="downloadApplication('APP-2024-001')">📥</button>
+                        <button class="list-action more" onclick="showMoreOptions('APP-2024-001')">⋯</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List Item 2 -->
+            <div class="list-item glass-card" data-status="pending">
+                <div class="list-col">APP-2024-002</div>
+                <div class="list-col">
+                    <div class="list-applicant">
+                        <span class="list-avatar">👩</span>
+                        <span>Priya Patel</span>
+                    </div>
+                </div>
+                <div class="list-col">₹5,00,000</div>
+                <div class="list-col">48 mo</div>
+                <div class="list-col">
+                    <span class="status-badge pending">Pending</span>
+                </div>
+                <div class="list-col">Jan 18, 2024</div>
+                <div class="list-col">
+                    <div class="list-actions">
+                        <button class="list-action view" onclick="viewApplication('APP-2024-002')">👁️</button>
+                        <button class="list-action download" onclick="downloadApplication('APP-2024-002')">📥</button>
+                        <button class="list-action more" onclick="showMoreOptions('APP-2024-002')">⋯</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List Item 3 -->
+            <div class="list-item glass-card" data-status="processing">
+                <div class="list-col">APP-2024-003</div>
+                <div class="list-col">
+                    <div class="list-applicant">
+                        <span class="list-avatar">👨</span>
+                        <span>Amit Kumar</span>
+                    </div>
+                </div>
+                <div class="list-col">₹3,50,000</div>
+                <div class="list-col">24 mo</div>
+                <div class="list-col">
+                    <span class="status-badge processing">Processing</span>
+                </div>
+                <div class="list-col">Jan 19, 2024</div>
+                <div class="list-col">
+                    <div class="list-actions">
+                        <button class="list-action view" onclick="viewApplication('APP-2024-003')">👁️</button>
+                        <button class="list-action download" onclick="downloadApplication('APP-2024-003')">📥</button>
+                        <button class="list-action more" onclick="showMoreOptions('APP-2024-003')">⋯</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List Item 4 -->
+            <div class="list-item glass-card" data-status="rejected">
+                <div class="list-col">APP-2024-004</div>
+                <div class="list-col">
+                    <div class="list-applicant">
+                        <span class="list-avatar">👩</span>
+                        <span>Neha Singh</span>
+                    </div>
+                </div>
+                <div class="list-col">₹7,50,000</div>
+                <div class="list-col">60 mo</div>
+                <div class="list-col">
+                    <span class="status-badge rejected">Rejected</span>
+                </div>
+                <div class="list-col">Jan 12, 2024</div>
+                <div class="list-col">
+                    <div class="list-actions">
+                        <button class="list-action view" onclick="viewApplication('APP-2024-004')">👁️</button>
+                        <button class="list-action download" onclick="downloadApplication('APP-2024-004')">📥</button>
+                        <button class="list-action more" onclick="showMoreOptions('APP-2024-004')">⋯</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Action Menu (Floating) -->
+<div class="quick-actions">
+    <button class="quick-action-btn main" onclick="toggleQuickMenu()">
+        <span class="quick-icon">⚡</span>
+    </button>
+    <div class="quick-menu" id="quickMenu">
+        <button class="quick-action" onclick="exportData()">
+            <span class="quick-action-icon">📊</span>
+            <span class="quick-action-label">Export</span>
+        </button>
+        <button class="quick-action" onclick="printApplications()">
+            <span class="quick-action-icon">🖨️</span>
+            <span class="quick-action-label">Print</span>
+        </button>
+        <button class="quick-action" onclick="refreshData()">
+            <span class="quick-action-icon">↻</span>
+            <span class="quick-action-label">Refresh</span>
+        </button>
+        <button class="quick-action" onclick="showStatistics()">
+            <span class="quick-action-icon">📈</span>
+            <span class="quick-action-label">Stats</span>
+        </button>
+    </div>
+</div>
+
+<style>
+/* Applications Page Specific Styles */
+
+/* Header Section */
+.applications-header {
+    padding: 2rem 0 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.header-title {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.header-subtitle {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1rem;
+}
+
+.new-application-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--gradient-primary);
+    color: white;
+    text-decoration: none;
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-base) ease;
+}
+
+.new-application-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    transition: all var(--transition-base) ease;
+    z-index: 1;
+}
+
+.new-application-btn:hover .btn-glow {
+    width: 200px;
+    height: 200px;
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Stats Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    transition: all var(--transition-base) ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.25rem;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+}
+
+.stat-trend {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.stat-trend.positive {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.stat-trend.neutral {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.stat-trend.negative {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Filters Section */
+.filters-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.search-wrapper {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.search-icon {
+    padding: 0 1rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 0.95rem;
+    padding: 0.8rem 0;
+}
+
+.search-input:focus {
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.search-btn {
+    padding: 0.8rem 2rem;
+    background: var(--gradient-primary);
+    border: none;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-base) ease;
+}
+
+.search-btn:hover {
+    background: var(--gradient-premium);
+}
+
+.filter-wrapper {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.filter-dropdown {
+    position: relative;
+}
+
+.filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: white;
+    cursor: pointer;
+    transition: all var(--transition-base) ease;
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.filter-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 320px;
+    padding: 1.5rem;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all var(--transition-base) ease;
+}
+
+.filter-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.filter-header h4 {
+    font-size: 1rem;
+    color: white;
+}
+
+.clear-filters {
+    background: none;
+    border: none;
+    color: var(--primary-500);
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.filter-group {
+    margin-bottom: 1.5rem;
+}
+
+.filter-label {
+    display: block;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.75rem;
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.filter-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.filter-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: relative;
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    transition: all var(--transition-fast) ease;
+}
+
+.filter-checkbox input:checked ~ .checkmark {
+    background: var(--gradient-primary);
+    border-color: transparent;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 5px;
+    top: 2px;
+    width: 5px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.filter-checkbox input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.filter-select {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    color: white;
+}
+
+.range-inputs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.range-input {
+    flex: 1;
+    padding: 0.6rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    color: white;
+}
+
+.range-separator {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.apply-filters {
+    width: 100%;
+    padding: 0.8rem;
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--radius-full);
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-base) ease;
+}
+
+.apply-filters:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.sort-select {
+    padding: 0.8rem 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: white;
+    cursor: pointer;
+}
+
+.view-toggle {
+    display: flex;
+    gap: 0.25rem;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.25rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.view-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all var(--transition-fast) ease;
+}
+
+.view-btn.active {
+    background: var(--gradient-primary);
+    color: white;
+}
+
+.view-icon {
+    font-size: 1.2rem;
+}
+
+/* Applications Grid */
+.applications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.application-card {
+    padding: 1.5rem;
+    transition: all var(--transition-base) ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.application-card:hover {
+    transform: translateY(-5px);
+}
+
+.application-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--gradient-primary);
+    opacity: 0;
+    transition: opacity var(--transition-base) ease;
+}
+
+.application-card:hover::before {
+    opacity: 1;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.application-id {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.id-label {
+    font-weight: 600;
+    color: white;
+}
+
+.status-badge {
+    padding: 0.25rem 0.8rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-badge.approved {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-badge.pending {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.status-badge.processing {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.status-badge.rejected {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.application-date {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+}
+
+.card-body {
+    margin-bottom: 1.5rem;
+}
+
+.applicant-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.applicant-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.applicant-details h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+    color: white;
+}
+
+.applicant-email {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.loan-details {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.detail-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+}
+
+.progress-section {
+    margin-top: 1rem;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    transition: width 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.2) 50%, 
+        transparent 100%);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.card-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1rem;
+}
+
+.footer-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    transition: all var(--transition-fast) ease;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+.action-btn.view:hover {
+    border-color: var(--primary-500);
+    color: var(--primary-500);
+}
+
+.action-btn.download:hover {
+    border-color: #10b981;
+    color: #10b981;
+}
+
+.action-btn.more {
+    padding: 0.5rem;
+    margin-left: auto;
+}
+
+.action-btn.more:hover {
+    border-color: var(--secondary-500);
+    color: var(--secondary-500);
+}
+
+/* List View */
+.applications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.list-header {
+    display: grid;
+    grid-template-columns: 120px 1fr 100px 80px 100px 100px 100px;
+    gap: 1rem;
+    padding: 1rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.list-item {
+    display: grid;
+    grid-template-columns: 120px 1fr 100px 80px 100px 100px 100px;
+    gap: 1rem;
+    padding: 1rem;
+    align-items: center;
+    transition: all var(--transition-base) ease;
+}
+
+.list-item:hover {
+    transform: translateX(5px);
+}
+
+.list-applicant {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.list-avatar {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.list-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.list-action {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: all var(--transition-fast) ease;
+}
+
+.list-action:hover {
+    transform: translateY(-2px);
+}
+
+.list-action.view:hover {
+    border-color: var(--primary-500);
+    color: var(--primary-500);
+}
+
+.list-action.download:hover {
+    border-color: #10b981;
+    color: #10b981;
+}
+
+.list-action.more:hover {
+    border-color: var(--secondary-500);
+    color: var(--secondary-500);
+}
+
+/* Pagination */
+.pagination-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.pagination-info {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.highlight {
+    color: white;
+    font-weight: 600;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.pagination-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    transition: all var(--transition-base) ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.page-numbers {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.page-number {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+    transition: all var(--transition-fast) ease;
+}
+
+.page-number:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.page-number.active {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+}
+
+.page-dots {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Quick Actions Floating Menu */
+.quick-actions {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+}
+
+.quick-action-btn {
+    width: 60px;
+    height: 60px;
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-xl);
+    transition: all var(--transition-base) ease;
+    position: relative;
+    z-index: 2;
+}
+
+.quick-action-btn:hover {
+    transform: scale(1.1) rotate(90deg);
+    box-shadow: var(--shadow-glow);
+}
+
+.quick-menu {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all var(--transition-base) ease;
+}
+
+.quick-menu.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.quick-action {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1.2rem;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: white;
+    cursor: pointer;
+    transition: all var(--transition-fast) ease;
+    min-width: 150px;
+}
+
+.quick-action:hover {
+    transform: translateX(-5px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.quick-action-icon {
+    font-size: 1.2rem;
+}
+
+.quick-action-label {
+    font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.animate-slide-up {
+    animation: slideUp var(--transition-base) ease forwards;
+}
+
+.animate-slide-in {
+    animation: slideIn var(--transition-base) ease forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .list-header,
+    .list-item {
+        grid-template-columns: 100px 1fr 80px 60px 80px 80px 80px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .filters-section {
+        flex-direction: column;
+    }
+
+    .search-wrapper {
+        min-width: 100%;
+    }
+
+    .filter-wrapper {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .applications-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .list-header {
+        display: none;
+    }
+
+    .list-item {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .list-col {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .list-col::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .pagination-section {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .pagination-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+</style>
+
+<script>
+// Toggle filter dropdown
+function toggleFilterDropdown() {
+    const filterMenu = document.getElementById('filterMenu');
+    filterMenu.classList.toggle('show');
+}
+
+// Close filter dropdown when clicking outside
+document.addEventListener('click', function(event) {
+    const filterBtn = document.querySelector('.filter-btn');
+    const filterMenu = document.getElementById('filterMenu');
+    
+    if (filterBtn && filterMenu && !filterBtn.contains(event.target) && !filterMenu.contains(event.target)) {
+        filterMenu.classList.remove('show');
+    }
+});
+
+// Toggle view (grid/list)
+function toggleView(view) {
+    const gridView = document.getElementById('gridView');
+    const listView = document.getElementById('listView');
+    const gridBtn = document.querySelectorAll('.view-btn')[0];
+    const listBtn = document.querySelectorAll('.view-btn')[1];
+    
+    if (view === 'grid') {
+        gridView.style.display = 'block';
+        listView.style.display = 'none';
+        gridBtn.classList.add('active');
+        listBtn.classList.remove('active');
+    } else {
+        gridView.style.display = 'none';
+        listView.style.display = 'block';
+        listBtn.classList.add('active');
+        gridBtn.classList.remove('active');
+    }
+}
+
+// Search applications
+function searchApplications() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    const cards = document.querySelectorAll('.application-card');
+    
+    cards.forEach(card => {
+        const id = card.querySelector('.id-label').textContent.toLowerCase();
+        const name = card.querySelector('.applicant-name').textContent.toLowerCase();
+        
+        if (id.includes(searchTerm) || name.includes(searchTerm)) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+    
+    showToast('Search', `Searching for "${searchTerm}"`, 'info');
+}
+
+// Clear filters
+function clearFilters() {
+    const checkboxes = document.querySelectorAll('.filter-checkbox input');
+    checkboxes.forEach(checkbox => {
+        checkbox.checked = true;
+    });
+    
+    showToast('Filters Cleared', 'All filters have been reset', 'success');
+}
+
+// Apply filters
+function applyFilters() {
+    const filterMenu = document.getElementById('filterMenu');
+    filterMenu.classList.remove('show');
+    
+    showToast('Filters Applied', 'Applications filtered successfully', 'success');
+}
+
+// Sort applications
+function sortApplications(value) {
+    showToast('Sorting', `Sorting by: ${value}`, 'info');
+}
+
+// View application
+function viewApplication(id) {
+    showToast('Viewing Application', `Opening application ${id}`, 'info');
+    
+    // Simulate navigation
+    setTimeout(() => {
+        window.location.href = `/application/${id}`;
+    }, 1000);
+}
+
+// Download application
+function downloadApplication(id) {
+    showToast('Downloading', `Downloading application ${id}`, 'info');
+    
+    // Simulate download
+    setTimeout(() => {
+        showToast('Download Complete', `Application ${id} downloaded successfully`, 'success');
+    }, 2000);
+}
+
+// Show more options
+function showMoreOptions(id) {
+    const options = [
+        'Duplicate Application',
+        'Share',
+        'Archive',
+        'Delete'
+    ];
+    
+    let message = 'Select an option:\n';
+    options.forEach((opt, index) => {
+        message += `${index + 1}. ${opt}\n`;
+    });
+    
+    const selected = prompt(message);
+    if (selected) {
+        showToast('Action Selected', `Selected option for ${id}`, 'info');
+    }
+}
+
+// Toggle quick menu
+function toggleQuickMenu() {
+    const quickMenu = document.getElementById('quickMenu');
+    quickMenu.classList.toggle('show');
+}
+
+// Export data
+function exportData() {
+    showToast('Export Started', 'Preparing your data for export...', 'info');
+    
+    setTimeout(() => {
+        showToast('Export Complete', 'Your data has been exported successfully', 'success');
+        document.getElementById('quickMenu').classList.remove('show');
+    }, 2000);
+}
+
+// Print applications
+function printApplications() {
+    window.print();
+    document.getElementById('quickMenu').classList.remove('show');
+}
+
+// Refresh data
+function refreshData() {
+    showToast('Refreshing', 'Fetching latest application data...', 'info');
+    
+    setTimeout(() => {
+        showToast('Refresh Complete', 'Data updated successfully', 'success');
+        document.getElementById('quickMenu').classList.remove('show');
+    }, 1500);
+}
+
+// Show statistics
+function showStatistics() {
+    showToast('Statistics', 'Loading application statistics...', 'info');
+    
+    setTimeout(() => {
+        // Create statistics modal
+        const stats = `
+            <div class="stats-modal">
+                <h3>Application Statistics</h3>
+                <div class="stats-chart">
+                    <div class="stat-bar">
+                        <div class="bar-label">Approved</div>
+                        <div class="bar-progress">
+                            <div class="bar-fill" style="width: 67%"></div>
+                        </div>
+                        <div class="bar-value">16 (67%)</div>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="bar-label">Pending</div>
+                        <div class="bar-progress">
+                            <div class="bar-fill pending" style="width: 21%"></div>
+                        </div>
+                        <div class="bar-value">5 (21%)</div>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="bar-label">Processing</div>
+                        <div class="bar-progress">
+                            <div class="bar-fill processing" style="width: 8%"></div>
+                        </div>
+                        <div class="bar-value">2 (8%)</div>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="bar-label">Rejected</div>
+                        <div class="bar-progress">
+                            <div class="bar-fill rejected" style="width: 4%"></div>
+                        </div>
+                        <div class="bar-value">1 (4%)</div>
+                    </div>
+                </div>
+                <div class="stats-total">
+                    <span>Total Applications: 24</span>
+                    <span>Total Amount: ₹45.2L</span>
+                </div>
+            </div>
+        `;
+        
+        // Show modal
+        showModal('statsModal', {
+            title: 'Application Statistics',
+            content: stats
+        });
+        
+        document.getElementById('quickMenu').classList.remove('show');
+    }, 1000);
+}
+
+// Show modal
+function showModal(id, data) {
+    if (typeof window.LoanAI !== 'undefined' && window.LoanAI.showModal) {
+        window.LoanAI.showModal(id, data);
+    } else {
+        alert(data.content);
+    }
+}
+
+// Show toast
+function showToast(title, message, type = 'info') {
+    if (typeof window.LoanAI !== 'undefined' && window.LoanAI.showToast) {
+        window.LoanAI.showToast(title, message, type);
+    } else {
+        console.log(`${type}: ${title} - ${message}`);
+    }
+}
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', function() {
+    // Set data attributes for list items (for mobile)
+    document.querySelectorAll('.list-item').forEach(item => {
+        const cols = item.querySelectorAll('.list-col');
+        const labels = ['ID', 'Applicant', 'Amount', 'Term', 'Status', 'Date', 'Actions'];
+        
+        cols.forEach((col, index) => {
+            col.setAttribute('data-label', labels[index]);
+        });
+    });
+    
+    // Animate counters
+    animateCounters();
+});
+
+// Animate counters
+function animateCounters() {
+    const counters = [
+        { element: document.getElementById('totalApps'), target: 24 },
+        { element: document.getElementById('approvedApps'), target: 16 },
+        { element: document.getElementById('pendingApps'), target: 5 },
+        { element: document.getElementById('totalAmount'), target: 45.2 }
+    ];
+    
+    counters.forEach(counter => {
+        if (!counter.element) return;
+        
+        let current = 0;
+        const increment = counter.target / 50;
+        const isAmount = counter.element.id === 'totalAmount';
+        
+        const updateCounter = () => {
+            if (current < counter.target) {
+                current += increment;
+                if (isAmount) {
+                    counter.element.textContent = '₹' + current.toFixed(1) + 'L';
+                } else {
+                    counter.element.textContent = Math.ceil(current);
+                }
+                requestAnimationFrame(updateCounter);
+            } else {
+                if (isAmount) {
+                    counter.element.textContent = '₹' + counter.target + 'L';
+                } else {
+                    counter.element.textContent = counter.target;
+                }
+            }
+        };
+        
+        updateCounter();
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,11 @@
+[ 2026-02-19 15:31:34,166 ] 27 root - INFO - Entered the data ingestion method
+[ 2026-02-19 15:31:34,169 ] 30 root - INFO - Read the dataset as dataframe
+[ 2026-02-19 15:31:34,175 ] 35 root - INFO - Train test split initiated
+[ 2026-02-19 15:31:34,181 ] 42 root - INFO - Ingestion of the data is completed
+[ 2026-02-19 15:31:34,222 ] 74 root - INFO - Read train and test data completed
+[ 2026-02-19 15:31:34,224 ] 91 root - INFO - Applying preprocessing object
+[ 2026-02-19 15:31:34,247 ] 22 root - INFO - Splitting training and test input data
+[ 2026-02-19 15:31:34,247 ] 27 root - INFO - Initializing Logistic Regression model
+[ 2026-02-19 15:31:34,247 ] 38 root - INFO - Applying GridSearchCV for hyperparameter tuning
+[ 2026-02-19 15:31:38,001 ] 52 root - INFO - Best Parameters: {'C': 0.1, 'penalty': 'l1', 'solver': 'liblinear'}
+[ 2026-02-19 15:31:38,002 ] 57 root - INFO - Logistic Regression accuracy: 0.7886178861788617
